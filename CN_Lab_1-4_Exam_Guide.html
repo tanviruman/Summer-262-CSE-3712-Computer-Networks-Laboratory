@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 3711 — Computer Networks Lab | Lab 1-4 পরীক্ষা প্রস্তুতি গাইড</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" defer></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --navy-950:#060a13;
+  --navy-900:#0b1220;
+  --navy-800:#111b30;
+  --navy-700:#182746;
+  --border:#233257;
+  --border-soft:#1a2745;
+  --text:#e8edf7;
+  --muted:#93a1c2;
+  --gold:#d9b04a;
+  --gold-soft:#f0d38a;
+  --teal:#33d6c0;
+  --teal-soft:#9cf0e4;
+  --amber:#e0965a;
+  --danger:#ff8181;
+  --code-bg:#0a1220;
+  --maxw:800px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--navy-950);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}
+h1,h2,h3,h4{
+  font-family:'Sora',sans-serif;
+  color:var(--gold-soft);
+  line-height:1.3;
+  letter-spacing:.2px;
+}
+code, .mono, .device, .ip, pre, .cmd{
+  font-family:'JetBrains Mono',monospace;
+}
+a{color:var(--teal-soft);}
+
+/* ---------- progress bar ---------- */
+#progress-bar{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--teal));
+  z-index:1000; transition:width .1s ease-out;
+}
+
+/* ---------- layout ---------- */
+.layout{ display:flex; min-height:100vh; }
+.sidebar{
+  width:290px; flex-shrink:0;
+  background:var(--navy-900);
+  border-right:1px solid var(--border-soft);
+  position:fixed; top:0; left:0; bottom:0;
+  overflow-y:auto; padding:1.4rem 1.1rem 3rem;
+  z-index:900;
+}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+.sidebar-brand{
+  font-family:'Sora',sans-serif; font-weight:700; font-size:1rem;
+  color:var(--gold-soft); margin-bottom:.15rem;
+}
+.sidebar-sub{ color:var(--muted); font-size:.78rem; margin-bottom:1.3rem; }
+.toc-group{ margin-bottom:1rem; }
+.toc-group > a.toc-lab{
+  display:block; font-family:'Sora',sans-serif; font-weight:600; font-size:.86rem;
+  color:var(--text); text-decoration:none; padding:.35rem .5rem; border-radius:6px;
+  border-left:3px solid transparent;
+}
+.toc-group > a.toc-lab:hover, .toc-group > a.toc-lab.active{
+  color:var(--gold-soft); background:var(--navy-800); border-left-color:var(--gold);
+}
+.toc-sub{ list-style:none; margin:.2rem 0 0; padding-left:.9rem; border-left:1px solid var(--border-soft); }
+.toc-sub li a{
+  display:block; font-size:.78rem; color:var(--muted); text-decoration:none;
+  padding:.28rem .5rem; border-radius:6px;
+}
+.toc-sub li a:hover, .toc-sub li a.active{ color:var(--teal-soft); background:var(--navy-800); }
+
+.content{ margin-left:290px; flex:1; padding:2.6rem 2.2rem 6rem; display:flex; justify-content:center; }
+.content-inner{ max-width:var(--maxw); width:100%; }
+
+.sidebar-toggle{
+  display:none; position:fixed; top:.8rem; left:.8rem; z-index:1001;
+  background:var(--navy-800); color:var(--gold-soft); border:1px solid var(--border);
+  border-radius:8px; padding:.5rem .8rem; font-family:'Sora',sans-serif; font-size:.82rem;
+  cursor:pointer;
+}
+
+@media (max-width:920px){
+  .sidebar{ transform:translateX(-100%); transition:transform .25s ease; box-shadow:0 0 40px rgba(0,0,0,.5); }
+  .sidebar.open{ transform:translateX(0); }
+  .content{ margin-left:0; padding:4.4rem 1.1rem 5rem; }
+  .sidebar-toggle{ display:block; }
+}
+
+/* ---------- typography blocks ---------- */
+.cover{
+  border-bottom:1px solid var(--border-soft); padding-bottom:1.6rem; margin-bottom:2.4rem;
+}
+.cover .eyebrow{ color:var(--teal-soft); font-size:.85rem; margin-bottom:.4rem; }
+.cover h1{ font-size:1.9rem; margin:.2rem 0 .6rem; }
+.cover p{ color:var(--muted); margin:0; }
+
+h2.lab-title{
+  font-size:1.5rem; margin-top:3.2rem; padding-top:1.2rem; border-top:1px solid var(--border-soft);
+}
+h3{ font-size:1.15rem; margin-top:2.1rem; color:var(--teal-soft); }
+h4{ font-size:1rem; margin-top:1.4rem; color:var(--gold-soft); }
+p{ margin:.7rem 0; }
+ul,ol{ padding-left:1.3rem; }
+li{ margin:.35rem 0; }
+
+table{ width:100%; border-collapse:collapse; margin:1.1rem 0; font-size:.88rem; }
+th,td{ border:1px solid var(--border); padding:.55rem .7rem; text-align:left; vertical-align:top; }
+th{ background:var(--navy-800); color:var(--gold-soft); font-family:'Sora',sans-serif; font-weight:600; }
+tr:nth-child(even) td{ background:rgba(255,255,255,.015); }
+td .mono{ font-size:.82rem; color:var(--teal-soft); }
+
+pre{
+  background:var(--code-bg); border:1px solid var(--border); border-radius:8px;
+  padding:.9rem 1rem; overflow-x:auto; font-size:.83rem; color:#cfe8e0; line-height:1.6;
+}
+code.inline{ background:var(--navy-800); border:1px solid var(--border); border-radius:4px; padding:.1rem .35rem; font-size:.85em; color:var(--teal-soft); }
+
+.box{ border-radius:10px; padding:1rem 1.2rem; margin:1.2rem 0; border:1px solid var(--border); }
+.box-tip{ background:rgba(51,214,192,.06); border-color:rgba(51,214,192,.35); }
+.box-tip .box-title{ color:var(--teal-soft); }
+.box-trap{ background:rgba(255,129,129,.06); border-color:rgba(255,129,129,.35); }
+.box-trap .box-title{ color:var(--danger); }
+.box-gap{ background:rgba(224,150,90,.07); border-color:rgba(224,150,90,.4); }
+.box-gap .box-title{ color:var(--amber); }
+.box-title{ font-family:'Sora',sans-serif; font-weight:700; font-size:.85rem; margin-bottom:.4rem; text-transform:none; }
+
+.answer-card{
+  background:var(--navy-800); border:1px solid var(--border); border-left:3px solid var(--gold);
+  border-radius:8px; padding:.9rem 1.1rem; margin:.9rem 0;
+}
+.answer-card .q{ font-family:'Sora',sans-serif; color:var(--gold-soft); font-weight:600; font-size:.92rem; margin-bottom:.4rem; }
+.answer-card .a{ font-size:.92rem; }
+.answer-card .a p{ margin:.4rem 0; }
+
+.formula{ background:var(--code-bg); border:1px dashed var(--border); border-radius:8px; padding:.8rem 1rem; margin:.8rem 0; text-align:center; }
+
+/* ---------- diagrams ---------- */
+.diagram-wrap{ background:var(--navy-900); border:1px solid var(--border-soft); border-radius:12px; padding:1.6rem 1rem 1.2rem; margin:1.4rem 0; overflow-x:auto; }
+.diagram-caption{ text-align:center; color:var(--muted); font-size:.78rem; margin-top:.8rem; }
+.device{
+  display:inline-block; border:1.5px solid var(--border); background:var(--navy-800);
+  border-radius:8px; padding:.5rem .8rem; font-size:.74rem; text-align:center; line-height:1.5; white-space:nowrap;
+}
+.device .ip{ display:block; color:var(--teal-soft); font-size:.7rem; }
+.device.router{ border-color:var(--gold); }
+.device.router .lbl{ color:var(--gold-soft); font-weight:700; }
+.device.switch{ border-color:var(--teal); }
+.device.switch .lbl{ color:var(--teal-soft); font-weight:700; }
+.device.hub{ border-color:var(--amber); }
+.device.hub .lbl{ color:var(--amber); font-weight:700; }
+.device.pc .lbl{ color:var(--text); font-weight:600; }
+
+.fan{ display:flex; flex-direction:column; align-items:center; min-width:230px; }
+.fan-branches{ display:flex; justify-content:center; gap:.9rem; border-top:2px solid var(--border); margin-top:18px; padding-top:18px; position:relative; }
+.fan-branches::before{ content:''; position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:2px; height:18px; background:var(--border); }
+.fan-branch{ position:relative; }
+.fan-branch::before{ content:''; position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:2px; height:18px; background:var(--border); }
+
+.topo-row{ display:flex; align-items:flex-start; justify-content:center; gap:.4rem; flex-wrap:wrap; }
+.connector{ display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:42px; min-width:64px; }
+.conn-line{ width:100%; height:2px; background:var(--border); }
+.conn-label{ font-size:.66rem; color:var(--muted); margin-bottom:4px; white-space:nowrap; text-align:center; }
+
+.bus-devices{ display:flex; justify-content:space-around; position:relative; padding-bottom:20px; gap:.6rem; flex-wrap:wrap; }
+.bus-devices .device{ position:relative; }
+.bus-devices .device::after{ content:''; position:absolute; bottom:-20px; left:50%; width:2px; height:20px; background:var(--border); }
+.bus-line{ height:2px; background:var(--border); margin:0 6%; }
+.bus-hub-label{ text-align:center; margin-top:.7rem; }
+
+.legend{ display:flex; gap:1.2rem; flex-wrap:wrap; justify-content:center; margin-top:1rem; font-size:.72rem; color:var(--muted); }
+.legend span{ display:inline-flex; align-items:center; gap:.35rem; }
+.legend i{ width:10px; height:10px; border-radius:3px; display:inline-block; }
+
+.cheat-table td.cmd{ color:var(--teal-soft); font-size:.8rem; }
+
+hr.sep{ border:none; border-top:1px solid var(--border-soft); margin:2.4rem 0; }
+
+.footer-note{ color:var(--muted); font-size:.8rem; text-align:center; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-soft); }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button class="sidebar-toggle" id="sidebarToggle">☰ সূচিপত্র</button>
+
+<div class="layout">
+
+<!-- ============ SIDEBAR ============ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">CSE 3711 — Computer Networks Lab</div>
+  <div class="sidebar-sub">Lab 1–4 পরীক্ষা প্রস্তুতি গাইড</div>
+
+  <div class="toc-group">
+    <a href="#intro" class="toc-lab">ভূমিকা</a>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab1" class="toc-lab">ল্যাব ১ — নেটওয়ার্ক কম্পোনেন্টস</a>
+    <ul class="toc-sub">
+      <li><a href="#lab1-end">এন্ড ও ইন্টারমিডিয়েট ডিভাইস</a></li>
+      <li><a href="#lab1-media">মিডিয়া (NIC, ট্রান্সমিশন)</a></li>
+      <li><a href="#lab1-ip">IP / Subnet / Gateway / MAC</a></li>
+      <li><a href="#lab1-cmd">ipconfig ও ping</a></li>
+      <li><a href="#lab1-qa">সম্ভাব্য প্রশ্নোত্তর</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab2" class="toc-lab">ল্যাব ২ — IP অ্যাড্রেসিং ও সাবনেটিং</a>
+    <ul class="toc-sub">
+      <li><a href="#lab2-class">IPv4 ক্লাস টেবিল</a></li>
+      <li><a href="#lab2-method">সাবনেটিং সমাধানের নিয়ম</a></li>
+      <li><a href="#lab2-2a">Part-2(A) সমাধান</a></li>
+      <li><a href="#lab2-2b">Part-2(B) সমাধান</a></li>
+      <li><a href="#lab2-3a">Part-3(A) — ডিজাইন</a></li>
+      <li><a href="#lab2-3b">Part-3(B) — 186.111.0.0</a></li>
+      <li><a href="#lab2-3c">Part-3(C) — ৮ প্রশ্ন</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab3" class="toc-lab">ল্যাব ৩ — Packet Tracer পরিচিতি</a>
+    <ul class="toc-sub">
+      <li><a href="#lab3-symbol">ডিভাইস সিম্বল</a></li>
+      <li><a href="#lab3-cable">কেবল টাইপ</a></li>
+      <li><a href="#lab3-topo">Hub ও Switch টপোলজি</a></li>
+      <li><a href="#lab3-compare">Hub vs Switch — এন্টারপ্রাইজ প্রশ্ন</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab4" class="toc-lab">ল্যাব ৪ — Router Configuration</a>
+    <ul class="toc-sub">
+      <li><a href="#lab4-modes">IOS কমান্ড মোড</a></li>
+      <li><a href="#lab4-pt">PT Terminal অ্যাক্সেস</a></li>
+      <li><a href="#lab4-topo">টপোলজি</a></li>
+      <li><a href="#lab4-config">কনফিগারেশন ধাপে ধাপে</a></li>
+      <li><a href="#lab4-qa">Part-4 প্রশ্নোত্তর (৬টি)</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#cheat" class="toc-lab">কুইক রিভিশন / কমান্ড শীট</a>
+  </div>
+</nav>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main class="content">
+<div class="content-inner">
+
+  <div class="cover" id="intro">
+    <div class="eyebrow">UIU · School of Science &amp; Engineering · Computer Networks Laboratory (V3.0)</div>
+    <h1>Lab 1–4 পরীক্ষা প্রস্তুতি গাইড</h1>
+    <p>এই গাইডটি তোমার আপলোড করা ল্যাব ম্যানুয়ালের <strong>Lab work-1</strong> থেকে <strong>Lab work-4</strong> পর্যন্ত সম্পূর্ণ কনটেন্ট বাংলায় ব্যাখ্যা করে, ম্যানুয়ালের সব ফাঁকা প্রশ্ন/হিসাব সমাধান করে দেয়, এবং exam-এ যা যা জিজ্ঞেস হতে পারে তার প্রস্তুত উত্তর দেয়। সব হিসাব ধাপে ধাপে যাচাই করে লেখা হয়েছে। যেখানে ম্যানুয়ালে তথ্য অস্পষ্ট বা দেওয়া নেই, সেটা আলাদা <span style="color:var(--amber)">"গ্যাপ"</span> বক্সে স্পষ্ট করে বলা হয়েছে।</p>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 1 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab1">ল্যাব ১: নেটওয়ার্ক, নেটওয়ার্ক কম্পোনেন্টস ও TCP/IP প্রপার্টিজ</h2>
+  <p><strong>উদ্দেশ্য:</strong> নেটওয়ার্ক কম্পোনেন্ট চেনা, IP address / subnet mask / default gateway / MAC address বোঝা, Windows-এ নেটওয়ার্ক কনফিগারেশন বের করার টুল ব্যবহার করা, এবং <code class="inline">ping</code> কমান্ড দিয়ে connectivity যাচাই করা।</p>
+
+  <h3 id="lab1-end">১.১ এন্ড ডিভাইস ও ইন্টারমিডিয়েট ডিভাইস</h3>
+  <table>
+    <tr><th>ডিভাইস</th><th>ব্যাখ্যা</th></tr>
+    <tr><td class="mono">Server</td><td>যে কম্পিউটার অন্য কম্পিউটার/ইউজারকে ডেটা বা সার্ভিস <em>serve</em> করে। ওয়েব পেজ চাইলে সার্ভার সেই request receive করে response ফেরত পাঠায়।</td></tr>
+    <tr><td class="mono">Client</td><td>যে ডিভাইস সার্ভারের কাছে request পাঠায় এবং response গ্রহণ করে। Server ও Client একসাথে কাজ করলে সেটাকে <strong>client-server network</strong> বলে।</td></tr>
+    <tr><td class="mono">Hub</td><td><strong>Layer 1 (Physical)</strong> ডিভাইস — কোনো intelligence নেই। এক পোর্টে ডেটা এলে সেটা <strong>সব পোর্টে broadcast</strong> করে দেয় (multiport repeater)। প্রতিটি ডিভাইস নিজে যাচাই করে ডেটা তার জন্য কিনা — না হলে drop করে। সব পোর্ট একই collision domain-এ থাকে, তাই এখন প্রায় ব্যবহার হয় না।</td></tr>
+    <tr><td class="mono">Switch</td><td><strong>Layer 2 (Data Link)</strong> ডিভাইস — আসা প্যাকেটের source/destination MAC address দেখে শুধু সঠিক পোর্টে পাঠায়, broadcast করে না। একে Switching hub / Bridging hub / MAC Bridge-ও বলা হয়।</td></tr>
+    <tr><td class="mono">Router</td><td><strong>Layer 3 (Network)</strong> ডিভাইস — logical (IP) address ব্যবহার করে প্যাকেটকে এক নেটওয়ার্ক থেকে ভিন্ন নেটওয়ার্কে route করে। wired/wireless — যেকোনো ধরনের নেটওয়ার্ক কানেক্ট করতে পারে।</td></tr>
+  </table>
+
+  <h3 id="lab1-media">১.২ মিডিয়া</h3>
+  <ul>
+    <li><strong>NIC (Network Interface Card):</strong> কম্পিউটারকে নেটওয়ার্কের সাথে ফিজিক্যালি যুক্ত করে। এটি ছাড়া কোনো ডিভাইস নেটওয়ার্কে যুক্ত হতে পারে না। বর্তমানে প্রায় সব মাদারবোর্ডে built-in থাকে (Ethernet সস্তা ও জনপ্রিয় হওয়ায়)।</li>
+    <li><strong>Transmission Media:</strong> ডেটা এক ডিভাইস থেকে আরেক ডিভাইসে যাওয়ার মাধ্যম —
+      <ul>
+        <li><em>Physical (Guided):</em> fiber optic cable, coaxial cable, twisted pair ইত্যাদি (তার দিয়ে)।</li>
+        <li><em>Wireless (Unguided):</em> infra-red, microwave, radio wave ইত্যাদি (তার ছাড়া)।</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3 id="lab1-ip">১.৩ IP Address, Subnet Mask, Default Gateway, MAC Address</h3>
+  <p>ম্যানুয়ালের উদাহরণ অনুযায়ী: Network <span class="mono">192.168.1.0</span>, Mask <span class="mono">255.255.255.0</span>, Router Port-1 = <span class="mono">192.168.1.1</span>, PC-1/2/3 = <span class="mono">.10 / .11 / .12</span> — সবার mask <span class="mono">255.255.255.0</span>।</p>
+  <ul>
+    <li><strong>Subnet Mask:</strong> একটি IP address-এর কোন অংশ Network আর কোন অংশ Host, সেটা আলাদা করে দেয়। একই নেটওয়ার্কের সব ডিভাইসের subnet mask অবশ্যই একই হতে হবে।</li>
+    <li><strong>Network/Subnet Address বের করার নিয়ম:</strong> Gateway-র IP-তে host অংশটাকে 0 করে দিলেই network address পাওয়া যায়। যেমন Gateway IP <span class="mono">192.168.1.101</span> ও mask <span class="mono">/24</span> হলে প্রথম ৩ বাইট network অংশ, শেষ বাইট 0 করে network address হয় <span class="mono">192.168.1.0</span>।</li>
+    <li><strong>Check করার নিয়ম:</strong> Network portion (উদাহরণে <span class="mono">192.168.1</span>) — subnet-এর সব ডিভাইসের একই হতে হবে। Host portion (শেষ বাইট) — প্রতিটি ডিভাইসের আলাদা হতে হবে, কোনো duplicate থাকা যাবে না।</li>
+    <li><strong>Default Gateway:</strong> একটি subnet-এ থাকা প্রতিটি ডিভাইসের (gateway machine নিজে ছাড়া) default gateway হলো সেই subnet-এর gateway machine (router interface)-এর নিজের IP address। Gateway machine নিজে তার উপরের নেটওয়ার্কের (সাধারণত ISP) gateway ব্যবহার করে।</li>
+    <li><strong>MAC Address:</strong> NIC-এর ফিজিক্যাল (হার্ডওয়্যার) অ্যাড্রেস। প্রথম ৩টি hex pair (৩ বাইট = OUI) ম্যানুফ্যাকচারার আইডেন্টিফাই করে — তাই একই ভেন্ডরের ডিভাইসগুলোর প্রথম ৩ pair একই হয়।</li>
+  </ul>
+
+  <h3 id="lab1-cmd">১.৪ ipconfig ও ping কমান্ড</h3>
+  <table>
+    <tr><th>কমান্ড</th><th>কাজ</th></tr>
+    <tr><td class="mono">ipconfig</td><td>IP address, subnet mask, default gateway দেখায়।</td></tr>
+    <tr><td class="mono">ipconfig /all</td><td>বিস্তারিত তথ্য দেখায় — Host name, Physical (MAC) address, NIC-এর মডেল (Description), DNS server ইত্যাদি।</td></tr>
+    <tr><td class="mono">ping &lt;IP&gt;</td><td>ICMP echo request/reply ব্যবহার করে physical connectivity যাচাই করে। ৪টি request পাঠিয়ে reliability দেখায়।</td></tr>
+    <tr><td class="mono">ping 127.0.0.1</td><td><strong>Loopback</strong> address — নিজের কম্পিউটারকেই ping করা। সফল হলে বোঝায় লোকাল মেশিনে TCP/IP ঠিকভাবে install ও functioning আছে (এই ট্রাফিক NIC পার হয়ে বাইরে যায় না)।</td></tr>
+  </table>
+  <div class="box box-tip">
+    <div class="box-title">💡 মনে রাখার কৌশল</div>
+    <p>Default gateway ping সফল = local network + router পর্যন্ত connectivity ঠিক আছে। অন্য PC ping সফল = একই নেটওয়ার্কে physical connectivity ঠিক আছে। Loopback ping সফল = নিজের মেশিনে TCP/IP স্ট্যাক ঠিক আছে (নেটওয়ার্ক পরীক্ষা নয়!)।</p>
+  </div>
+
+  <h3 id="lab1-qa">১.৫ সম্ভাব্য পরীক্ষার প্রশ্নোত্তর</h3>
+  <div class="answer-card">
+    <div class="q">Q1. Hub এবং Switch-এর মধ্যে প্রধান পার্থক্য কী?</div>
+    <div class="a">
+      <p>Hub সব পোর্টে ডেটা broadcast করে (Layer 1, no intelligence, একটাই collision domain)। Switch MAC address দেখে শুধু নির্দিষ্ট পোর্টে ডেটা পাঠায় (Layer 2, প্রতিটি পোর্ট আলাদা collision domain, বেশি efficient ও secure)।</p>
+    </div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q2. Router কেন প্রয়োজন এবং এটি কোন লেয়ারে কাজ করে?</div>
+    <div class="a"><p>ভিন্ন ভিন্ন নেটওয়ার্ককে (LAN-LAN বা LAN-WAN) সংযুক্ত করতে এবং IP address অনুযায়ী প্যাকেট সঠিক নেটওয়ার্কে পাঠাতে (route করতে) Router প্রয়োজন। এটি Network Layer (Layer 3, OSI মডেল)-এ কাজ করে।</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q3. একই নেটওয়ার্কে থাকতে হলে দুটি ডিভাইসের IP address-এর মধ্যে কী মিল ও অমিল থাকতে হবে?</div>
+    <div class="a"><p>Network portion (subnet mask অনুযায়ী নির্ধারিত অংশ) একই হতে হবে, এবং subnet mask-ও একই হতে হবে। কিন্তু Host portion অবশ্যই ভিন্ন হতে হবে (duplicate IP থাকা যাবে না)।</p></div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 2 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab2">ল্যাব ২: IP অ্যাড্রেসিং এবং সাবনেটিং</h2>
+  <p><strong>উদ্দেশ্য:</strong> IPv4 addressing ও subnetting-এর ধারণা, এবং একটি enterprise নেটওয়ার্কের জন্য IP addressing স্কিম ডিজাইন করা শেখা। <strong>এই ল্যাবটি পরীক্ষায় সবচেয়ে বেশি গুরুত্বপূর্ণ — কারণ এখানে সরাসরি হিসাব করতে হয়।</strong></p>
+
+  <h3 id="lab2-class">২.১ IPv4 অ্যাড্রেস ক্লাস টেবিল</h3>
+  <table>
+    <tr><th>Class</th><th>প্রথম Octet রেঞ্জ</th><th>N / H বিন্যাস</th><th>Default Subnet Mask</th><th>Networks / Hosts</th></tr>
+    <tr><td>A</td><td class="mono">1 – 127</td><td class="mono">N.H.H.H</td><td class="mono">255.0.0.0 (/8)</td><td>128টি নেট (\(2^7\)), 16,777,214 হোস্ট/নেট (\(2^{24}-2\))</td></tr>
+    <tr><td>B</td><td class="mono">128 – 191</td><td class="mono">N.N.H.H</td><td class="mono">255.255.0.0 (/16)</td><td>16,384টি নেট (\(2^{14}\)), 65,534 হোস্ট/নেট (\(2^{16}-2\))</td></tr>
+    <tr><td>C</td><td class="mono">192 – 223</td><td class="mono">N.N.N.H</td><td class="mono">255.255.255.0 (/24)</td><td>2,097,150টি নেট (\(2^{21}\)), 254 হোস্ট/নেট (\(2^{8}-2\))</td></tr>
+  </table>
+  <div class="box box-trap">
+    <div class="box-title">⚠️ পরীক্ষার ফাঁদ</div>
+    <p>Class A-এর রেঞ্জ 1–127 বলা হলেও, <strong>127.x.x.x</strong> আসলে reserved — এটা loopback testing-এর জন্য ব্যবহৃত হয় (যেমন <span class="mono">127.0.0.1</span>)। তাই বাস্তবে ব্যবহারযোগ্য Class A রেঞ্জ 1–126। প্রশ্নে 127 দিয়ে শুরু IP দিলে এই পয়েন্টটা উল্লেখ করলে ভালো নম্বর পাবে।</p>
+  </div>
+
+  <h3 id="lab2-method">২.২ সাবনেটিং সমাধানের নিয়ম (Block-size / Magic Number পদ্ধতি)</h3>
+  <p>প্রতিটি সাবনেটিং প্রশ্ন এই ৪টি ধাপে সমাধান করা যায়:</p>
+  <ol>
+    <li><strong>Class বের করো</strong> — প্রথম octet দেখে (উপরের টেবিল অনুযায়ী) এবং তার default network/host bit ও default mask নোট করো।</li>
+    <li><strong>Borrowed bits বের করো</strong> — দেওয়া subnet mask-এর CIDR (/n) থেকে default class-এর CIDR বাদ দাও। <div class="formula">\(\text{Borrowed bits} = \text{Given CIDR} - \text{Default class CIDR}\)</div></li>
+    <li><strong>Block size বের করো</strong> — যে octet-এ mask 255 নয়, সেখানে: <div class="formula">\(\text{Block size} = 256 - (\text{Subnet mask ভ্যালু সেই octet-এ})\)</div> এই block size-এর গুণিতক (multiples: 0, block, 2×block, ...) ধরে IP-টি কোন রেঞ্জে পড়ছে বের করো — সেই রেঞ্জের শুরুটাই <strong>Network Address</strong>, আর পরের multiple-এর ঠিক আগেরটা <strong>Broadcast Address</strong>।</li>
+    <li><strong>Subnet সংখ্যা ও Usable host বের করো:</strong>
+      <div class="formula">\(\text{Total Subnets} = 2^{\text{borrowed bits}}\) &nbsp; এবং &nbsp; \(\text{Usable Hosts per Subnet} = 2^{\text{বাকি host bits}} - 2\)</div>
+      (২টা বাদ যায় কারণ প্রতিটি সাবনেটে প্রথম IP = Network address এবং শেষ IP = Broadcast address — এই দুটো host হিসেবে ব্যবহার করা যায় না)
+    </li>
+  </ol>
+
+  <h3 id="lab2-2a">২.৩ Part-2(A) — সমাধান (classful, subnet mask দেওয়া নেই)</h3>
+  <table>
+    <tr><th>IP Address</th><th>Class</th><th>Net/Host bit</th><th>Default Mask</th><th>Usable Hosts</th><th>Network Address</th><th>Broadcast Address</th></tr>
+    <tr><td class="mono">207.21.54.240</td><td>C</td><td>24 / 8</td><td class="mono">255.255.255.0</td><td>254</td><td class="mono">207.21.54.0</td><td class="mono">207.21.54.255</td></tr>
+    <tr><td class="mono">60.41.211.5</td><td>A</td><td>8 / 24</td><td class="mono">255.0.0.0</td><td>16,777,214</td><td class="mono">60.0.0.0</td><td class="mono">60.255.255.255</td></tr>
+    <tr><td class="mono">190.101.2.199</td><td>B</td><td>16 / 16</td><td class="mono">255.255.0.0</td><td>65,534</td><td class="mono">190.101.0.0</td><td class="mono">190.101.255.255</td></tr>
+  </table>
+  <p style="font-size:.85rem;color:var(--muted)">প্রতিটির জন্য শুধু host অংশ 0 (network) বা সব 1 (broadcast) করে দেওয়া হয়েছে — উপরের ৪-ধাপ পদ্ধতি সরাসরি প্রয়োগ করে।</p>
+
+  <h3 id="lab2-2b">২.৪ Part-2(B) — সমাধান (subnet mask দেওয়া আছে)</h3>
+
+  <h4>1. Address: 207.21.54.140 &nbsp;|&nbsp; Subnet Mask: 255.255.255.224</h4>
+  <table>
+    <tr><td>Class</td><td>C (207 → 192-223)</td></tr>
+    <tr><td>Class Host/Network bit (default)</td><td>8 / 24</td></tr>
+    <tr><td>Default Subnet Mask</td><td class="mono">255.255.255.0 (/24)</td></tr>
+    <tr><td>Given Mask CIDR</td><td class="mono">/27</td></tr>
+    <tr><td>Total Subnet Bit (borrowed)</td><td>27 − 24 = <strong>3 bits</strong></td></tr>
+    <tr><td>Block size (4th octet)</td><td>256 − 224 = 32 → multiples: 0,32,64,96,<strong>128</strong>,160...</td></tr>
+    <tr><td>Network Address</td><td class="mono">207.21.54.128</td><td></td></tr>
+    <tr><td>Broadcast Address</td><td class="mono">207.21.54.159</td></tr>
+    <tr><td>Total Number of Subnets</td><td>\(2^3=8\)</td></tr>
+    <tr><td>Usable IP per Subnet</td><td>বাকি host bit = 8−3=5 → \(2^5-2=30\)</td></tr>
+  </table>
+
+  <h4>2. Address: 60.41.211.5 &nbsp;|&nbsp; Subnet Mask: 255.255.255.0</h4>
+  <table>
+    <tr><td>Class</td><td>A (60 → 1-127)</td></tr>
+    <tr><td>Class Host/Network bit (default)</td><td>24 / 8</td></tr>
+    <tr><td>Default Subnet Mask</td><td class="mono">255.0.0.0 (/8)</td></tr>
+    <tr><td>Given Mask CIDR</td><td class="mono">/24</td></tr>
+    <tr><td>Total Subnet Bit (borrowed)</td><td>24 − 8 = <strong>16 bits</strong></td></tr>
+    <tr><td>Network Address</td><td class="mono">60.41.211.0</td></tr>
+    <tr><td>Broadcast Address</td><td class="mono">60.41.211.255</td></tr>
+    <tr><td>Total Number of Subnets</td><td>\(2^{16}=65{,}536\)</td></tr>
+    <tr><td>Usable IP per Subnet</td><td>বাকি host bit = 32−24=8 → \(2^8-2=254\)</td></tr>
+  </table>
+
+  <h4>3. Address: 182.191.25.11 &nbsp;|&nbsp; Subnet Mask: 255.255.254.0</h4>
+  <table>
+    <tr><td>Class</td><td>B (182 → 128-191)</td></tr>
+    <tr><td>Class Host/Network bit (default)</td><td>16 / 16</td></tr>
+    <tr><td>Default Subnet Mask</td><td class="mono">255.255.0.0 (/16)</td></tr>
+    <tr><td>Given Mask CIDR</td><td class="mono">/23</td></tr>
+    <tr><td>Total Subnet Bit (borrowed)</td><td>23 − 16 = <strong>7 bits</strong></td></tr>
+    <tr><td>Block size (3rd octet)</td><td>256 − 254 = 2 → multiples: 0,2,4,...,<strong>24</strong>,26...</td></tr>
+    <tr><td>Network Address</td><td class="mono">182.191.24.0</td></tr>
+    <tr><td>Broadcast Address</td><td class="mono">182.191.25.255</td></tr>
+    <tr><td>Total Number of Subnets</td><td>\(2^7=128\)</td></tr>
+    <tr><td>Usable IP per Subnet</td><td>বাকি host bit = 32−23=9 → \(2^9-2=510\)</td></tr>
+  </table>
+
+  <h3 id="lab2-3a">২.৫ Part-3(A) — এন্টারপ্রাইজ নেটওয়ার্ক ডিজাইন</h3>
+  <p><strong>চাহিদা:</strong> Class-C নেটওয়ার্ক <span class="mono">192.168.1.0/24</span> থেকে ৫টি সাবনেট, প্রতিটিতে ২৫টি usable host দরকার।</p>
+  <div class="answer-card">
+    <div class="a">
+      <p><strong>Address Class:</strong> C</p>
+      <p><strong>Host ও Network bit:</strong> Network = 24, Host = 8</p>
+      <p><strong>কত bit borrow করতে হবে?</strong> ২ bit ধার করলে সাবনেট হয় \(2^2=4\) — যা ৫টির কম, তাই যথেষ্ট না। ৩ bit ধার করলে সাবনেট হয় \(2^3=8\) (≥5 ✓) এবং বাকি host bit = 8−3=5, usable host = \(2^5-2=30\) (≥25 ✓)। সুতরাং <strong>৩ bit</strong> borrow করতে হবে।</p>
+      <p><strong>মোট সাবনেট তৈরি হয়:</strong> \(2^3 = 8\)টি</p>
+      <p><strong>প্রতি সাবনেটে usable host:</strong> \(2^5-2 = 30\)টি</p>
+      <p><strong>Total Network Bit:</strong> 24 + 3 = 27</p>
+      <p><strong>Subnet Mask:</strong> <span class="mono">255.255.255.224 (/27)</span></p>
+    </div>
+  </div>
+
+  <h3 id="lab2-3b">২.৬ Part-3(B) — 186.111.0.0, 10-bit Subnetted</h3>
+  <div class="box box-gap">
+    <div class="box-title">📌 গ্যাপ / অনুমান</div>
+    <p>ম্যানুয়ালে সাবনেট নম্বরিং (subnet #121) কোথা থেকে শুরু (0 নাকি 1) তা স্পষ্ট বলা নেই। নিচে <strong>0-ইনডেক্স (Subnet #0 প্রথম সাবনেট)</strong> ধরে হিসাব করা হয়েছে, যেটা Cisco-র সাধারণ কনভেনশন। পরীক্ষায় শিক্ষক 1-ইনডেক্স আশা করলে উত্তর এক ঘর শিফট হবে — উত্তরপত্রে এই অনুমানটি লিখে দেওয়া ভালো।</p>
+  </div>
+  <div class="answer-card">
+    <div class="a">
+      <p><strong>1. Subnet Mask:</strong> 186.111.0.0 হলো Class B (16 network bit)। 10 bit ধার করলে নতুন prefix = 16+10 = <strong>/26</strong> → Subnet Mask = <span class="mono">255.255.255.192</span></p>
+      <p><strong>2. Usable hosts per subnet:</strong> বাকি host bit = 32−26 = 6 → \(2^6-2 = 62\)</p>
+      <p><strong>3. 186.111.169.213 কোন সাবনেটে পড়ে?</strong> /26 মানে host field-এর (octet 3+4, ১৬ bit) মধ্যে প্রথম ১০ bit সাবনেট অংশ, শেষ ৬ bit host অংশ। প্রতি সাবনেটের size = \(2^6=64\) address। Octet3.Octet4 কে একটি সংখ্যায় রূপান্তর করলে: \(169\times256+213=43{,}477\)। \(\lfloor 43{,}477 / 64 \rfloor = 679\) → এটি <strong>সাবনেট #679</strong>-এ পড়ে।</p>
+      <p><strong>4. এই সাবনেটের Network ও Broadcast Address:</strong> \(679\times64=43{,}456\) → Octet3 = \(\lfloor43{,}456/256\rfloor=169\), Octet4 = \(43{,}456-169\times256=192\)। তাই <strong>Network Address = 186.111.169.192</strong>, <strong>Broadcast Address = 186.111.169.255</strong> (Host range: 186.111.169.193 – 186.111.169.254)।</p>
+      <p><strong>5. সাবনেট #121-এর Network, Broadcast ও Host Range:</strong> Offset = \(121\times64=7{,}744\)। Octet3 = \(\lfloor7{,}744/256\rfloor=30\), Octet4 = \(7{,}744-30\times256=64\)। তাই:</p>
+      <ul>
+        <li><strong>Network Address:</strong> <span class="mono">186.111.30.64</span></li>
+        <li><strong>Broadcast Address:</strong> <span class="mono">186.111.30.127</span></li>
+        <li><strong>Host Range:</strong> <span class="mono">186.111.30.65</span> – <span class="mono">186.111.30.126</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="lab2-3c">২.৭ Part-3(C) — 160.50.145.189/21 সংক্রান্ত ৮টি প্রশ্ন</h3>
+  <p>প্রথমে বেস হিসাব: /21 মানে মাস্ক <span class="mono">255.255.248.0</span> (3rd octet block size = 256−248 = 8)। 145 ÷ 8 → 144 থেকে সাবনেট শুরু। তাই মূল নেটওয়ার্ক: <span class="mono">160.50.144.0/21</span>, ব্রডকাস্ট <span class="mono">160.50.151.255</span> (রেঞ্জ 144–151)।</p>
+
+  <div class="answer-card"><div class="q">১. 160.50.146.210/21 কি একই নেটওয়ার্কে পড়ে?</div><div class="a"><p><strong>হ্যাঁ।</strong> ব্লক সাইজ 8 হওয়ায় নেটওয়ার্কের রেঞ্জ 3rd octet 144–151 পর্যন্ত বিস্তৃত। 146, এই 144–151 রেঞ্জের মধ্যেই পড়ে — তাই উভয়ে একই নেটওয়ার্ক <span class="mono">160.50.144.0/21</span>-এর অন্তর্গত।</p></div></div>
+
+  <div class="answer-card"><div class="q">২. 160.50.145.255 কি একটি বৈধ (valid) হোস্ট IP?</div><div class="a"><p><strong>হ্যাঁ, valid।</strong> এই /21 নেটওয়ার্কের প্রকৃত broadcast address হলো <span class="mono">160.50.151.255</span> (3rd octet ব্লকের শেষ প্রান্ত), <span class="mono">160.50.145.255</span> নয়। যেহেতু 145 ব্লকের শেষ octet (151) নয়, তাই .255 এখানে সাধারণ একটি host address — broadcast নয়।</p></div></div>
+
+  <div class="answer-card"><div class="q">৩. 172.18.142.179 255.255.254.0 (/23) — প্রথম valid host কোনটি?</div><div class="a"><p>/23 → 3rd octet block size = 256−254=2। 142 নিজেই জোড় সংখ্যা (multiple of 2), তাই নেটওয়ার্ক = <span class="mono">172.18.142.0</span>, ব্রডকাস্ট = <span class="mono">172.18.143.255</span>। প্রথম valid host = <strong><span class="mono">172.18.142.1</span></strong></p></div></div>
+
+  <div class="answer-card"><div class="q">৪. 192.168.11.198 255.255.255.240 (/28) — কোন সাবনেটে পড়ে?</div><div class="a"><p>Block size = 256−240=16। 198÷16=12.375 → 192 থেকে ব্লক শুরু। সাবনেট = <strong><span class="mono">192.168.11.192/28</span></strong> (broadcast 192.168.11.207, host range 193–206)।</p></div></div>
+
+  <div class="answer-card"><div class="q">৫. 192.168.98.176 255.255.255.240 (/28) — শেষ valid host কোনটি?</div><div class="a"><p>176 নিজেই 16-এর গুণিতক, তাই নেটওয়ার্ক = 192.168.98.176, ব্রডকাস্ট = 192.168.98.191। শেষ valid host = <strong><span class="mono">192.168.98.190</span></strong></p></div></div>
+
+  <div class="answer-card"><div class="q">৬. 172.25.13.112 255.255.255.240 (/28) — শেষ valid host কোনটি?</div><div class="a"><p>112 নিজেই 16-এর গুণিতক, নেটওয়ার্ক = 172.25.13.112, ব্রডকাস্ট = 172.25.13.127। শেষ valid host = <strong><span class="mono">172.25.13.126</span></strong></p></div></div>
+
+  <div class="answer-card"><div class="q">৭. 10.0.0.0 255.255.240.0 (/20) থেকে কতগুলো সাবনেট ও প্রতি সাবনেটে কত হোস্ট পাওয়া যায়?</div><div class="a"><p>10.0.0.0 হলো Class A (default /8)। Borrowed bit = 20−8=12 → সাবনেট সংখ্যা = \(2^{12}=4{,}096\)। বাকি host bit = 32−20=12 → usable host = \(2^{12}-2=4{,}094\)</p></div></div>
+
+  <div class="answer-card"><div class="q">৮. 192.168.207.190/28 — প্রথম valid host কোনটি?</div><div class="a"><p>Block size (/28) = 16। 190÷16=11.875 → 176 থেকে ব্লক শুরু। নেটওয়ার্ক = 192.168.207.176, ব্রডকাস্ট = 192.168.207.191। প্রথম valid host = <strong><span class="mono">192.168.207.177</span></strong></p></div></div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 3 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab3">ল্যাব ৩: Packet Tracer পরিচিতি ও Single-segment Network</h2>
+  <p><strong>উদ্দেশ্য:</strong> Packet Tracer (PT)-এর সাথে পরিচিত হওয়া এবং Hub/Switch দিয়ে একটি সিম্পল নেটওয়ার্ক তৈরি করা।</p>
+
+  <h3 id="lab3-symbol">৩.১ ডিভাইস সিম্বল</h3>
+  <table>
+    <tr><th>বিভাগ</th><th>ডিভাইস</th></tr>
+    <tr><td>End Devices</td><td>Server, PC, Laptop</td></tr>
+    <tr><td>Intermediate Devices</td><td>Router, Switch, Hub</td></tr>
+    <tr><td>Media</td><td>Straight-through Ethernet Cable, Crossover Ethernet Cable, Serial Communication Cable</td></tr>
+  </table>
+
+  <h3 id="lab3-cable">৩.২ Straight-through বনাম Crossover কেবল</h3>
+  <p>ডিভাইসগুলোকে দুই "Category"-তে ভাগ করা হয়:</p>
+  <ul>
+    <li><strong>Category 1 (Layer 2 বা তার নিচে):</strong> Hub, Switch</li>
+    <li><strong>Category 2 (Layer 3 বা তার উপরে):</strong> PC / Laptop / Server, Router</li>
+  </ul>
+  <table>
+    <tr><th>কেবল</th><th>কখন ব্যবহার হয়</th><th>উদাহরণ</th></tr>
+    <tr><td><strong>Straight-through</strong></td><td><strong>ভিন্ন Category</strong>-এর ডিভাইস কানেক্ট করতে</td><td>PC ↔ Switch/Hub-এর normal port; Router LAN port ↔ Switch/Hub-এর uplink port</td></tr>
+    <tr><td><strong>Crossover</strong></td><td><strong>একই Category</strong>-এর ডিভাইস কানেক্ট করতে</td><td>PC ↔ PC (সরাসরি); Router LAN port ↔ Switch/Hub-এর normal port; Switch/Hub ↔ Switch/Hub (normal port)</td></tr>
+  </table>
+  <div class="box box-tip">
+    <div class="box-title">💡 মনে রাখার সহজ সূত্র</div>
+    <p>"<strong>একই হলে Crossover, ভিন্ন হলে Straight</strong>" — দুই ডিভাইস একই ক্যাটাগরির হলে Crossover কেবল লাগবে, আলাদা ক্যাটাগরির হলে Straight-through।</p>
+  </div>
+
+  <h3 id="lab3-topo">৩.৩ Single-segment Network — Hub ও Switch টপোলজি</h3>
+  <div class="diagram-wrap">
+    <div class="bus-devices">
+      <div class="device pc"><span class="lbl">PC-1</span><span class="ip">192.168.1.10/24</span></div>
+      <div class="device pc"><span class="lbl">PC-2</span><span class="ip">192.168.1.11/24</span></div>
+      <div class="device pc"><span class="lbl">PC-3</span><span class="ip">192.168.1.12/24</span></div>
+    </div>
+    <div class="bus-line"></div>
+    <div class="bus-hub-label"><span class="device hub"><span class="lbl">HUB</span></span></div>
+    <div class="diagram-caption">LAN-1: 192.168.1.0/24 — Hub ব্যবহার করে (broadcast/shared-bus আচরণ)</div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="fan">
+      <div class="device switch"><span class="lbl">SWITCH</span></div>
+      <div class="fan-branches">
+        <div class="fan-branch"><div class="device pc"><span class="lbl">PC-4</span><span class="ip">192.168.2.10/24</span></div></div>
+        <div class="fan-branch"><div class="device pc"><span class="lbl">PC-5</span><span class="ip">192.168.2.11/24</span></div></div>
+        <div class="fan-branch"><div class="device pc"><span class="lbl">PC-6</span><span class="ip">192.168.2.12/24</span></div></div>
+      </div>
+    </div>
+    <div class="diagram-caption">LAN-2: 192.168.2.0/24 — Switch ব্যবহার করে (per-port selective forwarding)</div>
+  </div>
+
+  <p>দুটি নেটওয়ার্কেই টেস্ট করতে হবে: PC-1 থেকে PC-2 ping, PC-3 থেকে PC-2 ping (Hub-এর ক্ষেত্রে) এবং PC-4→PC-5, PC-5→PC-6 ping (Switch-এর ক্ষেত্রে)। <strong>Simulation Mode</strong>-এ চালালে দেখা যাবে — Hub-এর ক্ষেত্রে packet সব পোর্টে যায়, Switch-এর ক্ষেত্রে শুধু destination পোর্টে যায় (MAC address table শেখার পর)।</p>
+
+  <h3 id="lab3-compare">৩.৪ Hub vs Switch — "কোনটা এন্টারপ্রাইজের জন্য ভালো?" (গুরুত্বপূর্ণ প্রশ্ন)</h3>
+  <div class="answer-card">
+    <div class="q">প্রশ্ন: এন্টারপ্রাইজ সলিউশনের জন্য কোন ধরনের নেটওয়ার্ক ভালো — Hub-ভিত্তিক নাকি Switch-ভিত্তিক? ব্যাখ্যা করো।</div>
+    <div class="a">
+      <p><strong>উত্তর: Switch-ভিত্তিক নেটওয়ার্ক ভালো —</strong> কারণ:</p>
+      <ul>
+        <li>Switch শুধুমাত্র destination পোর্টে ডেটা পাঠায় (unicast forwarding), Hub-এর মতো সব পোর্টে broadcast করে না — ফলে bandwidth নষ্ট হয় না।</li>
+        <li>Switch-এ প্রতিটি পোর্ট আলাদা collision domain, তাই collision কম হয়; Hub-এ সব পোর্ট একই collision domain-এ থাকায় collision বেশি হয়।</li>
+        <li>Switch full-duplex কমিউনিকেশন সাপোর্ট করে (একসাথে send ও receive), Hub সাধারণত half-duplex।</li>
+        <li>বড় নেটওয়ার্কে Switch better performance ও scalability দেয়।</li>
+        <li>Switch-এ traffic sniffing/eavesdropping তুলনামূলক কঠিন (যেহেতু ডেটা সব পোর্টে যায় না), তাই security ভালো।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 4 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab4">ল্যাব ৪: Basic Router Configuration</h2>
+  <p><strong>উদ্দেশ্য:</strong> Router-এর বেসিক কম্পোনেন্ট শেখা, ইন্টারফেস কনফিগার করা, এবং Packet Tracer-এ Router দিয়ে ভিন্ন নেটওয়ার্কের হোস্টদের কানেক্ট করা।</p>
+
+  <h3 id="lab4-modes">৪.১ Cisco IOS কমান্ড মোড (সবচেয়ে গুরুত্বপূর্ণ টেবিল)</h3>
+  <table>
+    <tr><th>IOS Mode</th><th>Command Prompt</th><th>কাজ/উদ্দেশ্য</th></tr>
+    <tr><td><strong>User EXEC mode</strong></td><td class="mono">Router&gt;</td><td>সীমিত কমান্ড সেট (যেমন ping, telnet)। System parameter পরিবর্তন করা যায় না।</td></tr>
+    <tr><td><strong>Privileged EXEC mode</strong></td><td class="mono">Router#</td><td>Configuration file manage করা, router-এর state examine করা, password দিয়ে access control করা যায়। <span class="mono">enable</span> কমান্ড দিয়ে User EXEC থেকে এখানে আসা যায়।</td></tr>
+    <tr><td><strong>Global Configuration Mode</strong></td><td class="mono">Router(config)#</td><td>সম্পূর্ণ সিস্টেমের parameter পরিবর্তন করা যায় (যেমন hostname)। <span class="mono">configure terminal</span> কমান্ডে এখানে আসা যায়।</td></tr>
+    <tr><td><strong>Interface Mode / Other Config Mode</strong></td><td class="mono">Router(config-if)# / Router(config-router)#</td><td>নির্দিষ্ট একটি ইন্টারফেসের কনফিগারেশন (Interface mode) অথবা নির্দিষ্ট রাউটিং প্রোটোকলের কনফিগারেশন (Router config mode) পরিবর্তন করা হয়।</td></tr>
+  </table>
+  <div class="formula" style="text-align:left">
+    <span class="mono" style="color:var(--muted)">নেভিগেশন:</span><br>
+    <span class="mono">Router&gt;</span> → <span class="mono">enable</span> → <span class="mono">Router#</span> → <span class="mono">configure terminal</span> → <span class="mono">Router(config)#</span> → <span class="mono">interface fa0/0</span> → <span class="mono">Router(config-if)#</span>
+  </div>
+  <p><strong>TAB</strong> ও <strong>"?"</strong> চিহ্ন প্রায়ই ব্যবহার করতে হয় — বিস্তারিত ব্যাখ্যা নিচে Part-4 প্রশ্নোত্তরে দেওয়া আছে।</p>
+
+  <h3 id="lab4-pt">৪.২ PT Terminal দিয়ে Router অ্যাক্সেস করা</h3>
+  <ol>
+    <li>Network Component Box থেকে একটি PC ও একটি Router নির্বাচন করো।</li>
+    <li>Console (rollover) কেবল দিয়ে Router-এর console port-কে PC-র RS-232 port-এর সাথে সংযুক্ত করো।</li>
+    <li>PC-তে গিয়ে <span class="mono">Desktop Tab → Terminal</span> ওপেন করো।</li>
+    <li><strong>OK</strong>-তে ক্লিক করো।</li>
+    <li>Enter কয়েকবার চাপলে স্ক্রিনে Router-এর response দেখা যাবে।</li>
+  </ol>
+  <p style="font-size:.88rem;color:var(--muted)">নোট: এই একই প্রক্রিয়া Switch-এর ক্ষেত্রেও প্রযোজ্য।</p>
+
+  <h3 id="lab4-topo">৪.৩ নেটওয়ার্ক টপোলজি</h3>
+  <div class="diagram-wrap">
+    <div class="topo-row">
+      <div class="fan">
+        <div class="device hub"><span class="lbl">HUB (Fa0/1)</span></div>
+        <div class="fan-branches">
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-1</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-2</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-3</span></div></div>
+        </div>
+      </div>
+      <div class="connector"><span class="conn-label">Gig0/0<br>192.168.1.1</span><div class="conn-line"></div></div>
+      <div class="device router" style="align-self:center;"><span class="lbl">R1</span></div>
+      <div class="connector"><span class="conn-label">Gig0/1</span><div class="conn-line"></div></div>
+      <div class="fan">
+        <div class="device switch"><span class="lbl">SWITCH (Gig0/1)</span></div>
+        <div class="fan-branches">
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-4</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-5</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-6</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="topo-row" style="margin-top:2.4rem;">
+      <div class="device router"><span class="lbl">R1</span></div>
+      <div class="connector"><span class="conn-label">Se0/0/0<br>192.168.100.1</span><div class="conn-line"></div></div>
+      <div class="connector"><span class="conn-label">192.168.100.0/30</span><div class="conn-line"></div></div>
+      <div class="connector"><span class="conn-label">Se0/0/0<br>192.168.100.2*</span><div class="conn-line"></div></div>
+      <div class="device router"><span class="lbl">R2</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--amber)"></i>Hub — LAN-1: 192.168.1.0/24</span>
+      <span><i style="background:var(--teal)"></i>Switch — LAN-2: 192.168.2.0/24</span>
+      <span><i style="background:var(--gold)"></i>Router — R1 ↔ R2 লিংক: 192.168.100.0/30</span>
+    </div>
+  </div>
+  <div class="box box-gap">
+    <div class="box-title">📌 গ্যাপ / অনুমান</div>
+    <p>ম্যানুয়ালে R2-সাইডের সিরিয়াল ইন্টারফেসের exact IP address সরাসরি দেওয়া নেই ("Note: Now you configure the R2 Serial interface" শুধু বলা আছে)। যেহেতু R1-সাইডে <span class="mono">/30</span> নেটওয়ার্কের প্রথম usable IP (<span class="mono">192.168.100.1</span>) ব্যবহার করা হয়েছে, তাই লজিক্যালি R2-সাইডে দ্বিতীয় ও শেষ usable IP <span class="mono">192.168.100.2</span> ব্যবহৃত হবে (উপরের ডায়াগ্রামে * চিহ্নিত)।</p>
+  </div>
+
+  <h3 id="lab4-config">৪.৪ কনফিগারেশন ধাপে ধাপে ব্যাখ্যা</h3>
+
+  <h4>Part-3(A): Console session ও Global Configuration Mode</h4>
+  <pre><span class="cmd">Router&gt;
+Router&gt;enable
+Router#
+Router# configure terminal
+Router(config)#</span></pre>
+  <p>এখানে <span class="mono">Router&gt;</span> থেকে <span class="mono">enable</span> দিয়ে Privileged mode-এ (<span class="mono">Router#</span>), তারপর <span class="mono">configure terminal</span> দিয়ে Global Config mode-এ (<span class="mono">Router(config)#</span>) যাওয়া হয়েছে — এটাই router কনফিগার করার প্রথম ধাপ, সবসময় এই ক্রম মেনে চলতে হবে।</p>
+
+  <h4>Part-3(B): Router-এর Hostname পরিবর্তন</h4>
+  <pre><span class="cmd">Router(config)#
+Router(config)# hostname R1
+R1(config)#</span></pre>
+  <p><span class="mono">hostname</span> কমান্ড দিয়ে Router-এর নাম পরিবর্তন করা হয় — একাধিক Router নিয়ে কাজ করার সময় কোনটা কোনটা তা সহজে চেনার জন্য এটা গুরুত্বপূর্ণ। পরিবর্তনের সাথে সাথে prompt-ও বদলে যায় (<span class="mono">R1(config)#</span>)।</p>
+
+  <h4>Part-3(C): R1-এর Gig0/0 ইন্টারফেসে IP অ্যাসাইন</h4>
+  <pre><span class="cmd">R1(config)# interface Gigabitethernet 0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit</span></pre>
+  <p>LAN-1 (192.168.1.0/24)-এর ডিফল্ট গেটওয়ে হিসেবে সাধারণত নেটওয়ার্কের প্রথম বা শেষ usable IP ব্যবহার করা হয় — এখানে প্রথমটি (<span class="mono">192.168.1.1</span>) ব্যবহৃত হয়েছে।</p>
+
+  <h4>Part-3(D): R1-R2 লিংক কনফিগার (Serial Interface)</h4>
+  <pre><span class="cmd">R1(config)# interface Se0/0/0
+R1(config-if)# ip address 192.168.100.1 255.255.255.252
+R1(config-if)# no shutdown
+R1(config-if)# exit</span></pre>
+  <p>এই লিংকের সাবনেট মাস্ক <span class="mono">255.255.255.252</span> অর্থাৎ <span class="mono">/30</span> — কারণ point-to-point লিংকে মাত্র ২টি ডিভাইস (দুই পাশে দুই Router) থাকে, তাই মাত্র ২টি usable host IP-ই যথেষ্ট (\(2^2-2=2\))।</p>
+
+  <h4>Part-3(E): End Device-এ IP অ্যাসাইন</h4>
+  <pre><span class="cmd">PC-1 → Desktop → IP Configuration
+IP Address: 192.168.1.10
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.1.1</span></pre>
+  <p>Default Gateway অবশ্যই সংশ্লিষ্ট Router ইন্টারফেসের IP address হতে হবে (এখানে R1-এর Gig0/0 = 192.168.1.1)।</p>
+
+  <h4>Part-3(F): Connectivity যাচাই</h4>
+  <p><span class="mono">ping</span> কমান্ড ব্যবহার করে Router-এর সাথে connectivity যাচাই করা হয়। Reply সফল না হলে cabling, IP address, ও <span class="mono">no shutdown</span> চেক করে troubleshoot করতে হবে।</p>
+
+  <h4>Part-3(G): Running Config যাচাই ও NVRAM-এ সেভ</h4>
+  <pre><span class="cmd">R1#show startup-config
+R1#show running-config
+R1# copy running-config startup-config
+Destination filename [startup-config]? &lt;ENTER&gt;
+Building configuration...
+[OK]</span></pre>
+  <p>এই ধাপটি অত্যন্ত গুরুত্বপূর্ণ — নিচে Part-4-এর প্রশ্নোত্তরে এটি বিস্তারিত ব্যাখ্যা করা হয়েছে।</p>
+
+  <h3 id="lab4-qa">৪.৫ Part-4: প্রশ্নোত্তর (পরীক্ষায় সরাসরি আসতে পারে — সব ৬টি সম্পূর্ণ সমাধান)</h3>
+
+  <div class="answer-card">
+    <div class="q">১. Router IOS-এর চারটি primitive mode কী কী এবং প্রতিটির উদ্দেশ্য কী?</div>
+    <div class="a">
+      <ul>
+        <li><strong>User EXEC mode</strong> (<span class="mono">Router&gt;</span>): সীমিত কমান্ড সেট (যেমন ping, telnet) ব্যবহার করা যায়; system parameter পরিবর্তন করা যায় না — শুধু বেসিক মনিটরিং।</li>
+        <li><strong>Privileged EXEC mode</strong> (<span class="mono">Router#</span>): configuration file পরিচালনা, router-এর state পরীক্ষা, এবং password দিয়ে access নিয়ন্ত্রণ করার জন্য ব্যবহৃত হয়।</li>
+        <li><strong>Global Configuration Mode</strong> (<span class="mono">Router(config)#</span>): পুরো সিস্টেমের parameter (যেমন hostname) পরিবর্তনের জন্য ব্যবহৃত হয়।</li>
+        <li><strong>Interface Mode / Other Configuration Mode</strong> (<span class="mono">Router(config-if)#</span> বা <span class="mono">Router(config-router)#</span>): একটি নির্দিষ্ট interface-এর কনফিগারেশন (যেমন IP address) অথবা নির্দিষ্ট routing protocol-এর কনফিগারেশন পরিবর্তনের জন্য ব্যবহৃত হয়।</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">২. রাউটার কনফিগারেশনের সময় "TAB" এবং "?" চিহ্ন কেন ব্যবহার করা হয়?</div>
+    <div class="a">
+      <p><strong>TAB:</strong> কমান্ড <em>auto-complete</em> করার জন্য — একটি কমান্ডের শুরুর কয়েকটি অক্ষর টাইপ করে TAB চাপলে IOS বাকি অংশ নিজে থেকে সম্পূর্ণ করে দেয়, ফলে টাইপিং ভুল কমে ও সময় বাঁচে।</p>
+      <p><strong>"?":</strong> Context-sensitive help হিসেবে কাজ করে — বর্তমান মোডে কোন কোন কমান্ড বৈধ (valid) তার একটি তালিকা দেখায়, ফলে নতুন ইউজার সঠিক syntax ও option মনে রাখতে না পারলেও সহজে খুঁজে নিতে পারে।</p>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">৩. "startup configuration" ফাইল ও "running configuration" ফাইলের মূল পার্থক্য কী?</div>
+    <div class="a">
+      <p><strong>Running-config:</strong> Router-এর <strong>RAM</strong>-এ থাকে — এই মুহূর্তে router-এ যে configuration সক্রিয়ভাবে (active) কাজ করছে সেটাই এটি। RAM volatile হওয়ায় router বন্ধ (power-off) বা restart হলে এটি মুছে যায়।</p>
+      <p><strong>Startup-config:</strong> Router-এর <strong>NVRAM</strong> (non-volatile memory)-এ সংরক্ষিত থাকে। Router বুট/রিস্টার্ট হওয়ার সময় এটি লোড হয়ে running-config হিসেবে কাজ শুরু করে। NVRAM non-volatile হওয়ায় power বন্ধ হলেও এই ফাইল মুছে যায় না।</p>
+      <p>তাই running-config-এ যেকোনো পরিবর্তন করলে সেটা স্থায়ী রাখতে <span class="mono">copy running-config startup-config</span> চালিয়ে NVRAM-এ সেভ করতে হয়, নাহলে reboot হলে পরিবর্তনগুলো হারিয়ে যাবে।</p>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">৪. "show run" কমান্ডের আউটপুট কী দেখায়?</div>
+    <div class="a">
+      <p><span class="mono">show run</span> (পূর্ণ রূপ: <span class="mono">show running-config</span>) কমান্ডটি router-এর RAM-এ থাকা <strong>বর্তমান সক্রিয় (running) configuration</strong>-এর সম্পূর্ণ বিবরণ টেক্সট আকারে দেখায় — যেমন hostname, প্রতিটি interface-এর IP address কনফিগারেশন, routing protocol setup, access-list, password ইত্যাদি — router-টি এই মুহূর্তে যেভাবে কনফিগার করা আছে ঠিক সেভাবেই।</p>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">৫. "copy run start" কমান্ড কেন এবং কোন মোডে ব্যবহার করা হয়?</div>
+    <div class="a">
+      <p>পূর্ণ কমান্ড: <span class="mono">copy running-config startup-config</span>। <strong>কেন:</strong> RAM-এ থাকা temporary/active running-config-কে NVRAM-এ থাকা স্থায়ী startup-config হিসেবে সেভ করার জন্য — যাতে router power-off বা reboot হলেও করা কনফিগারেশন হারিয়ে না যায়।</p>
+      <p><strong>কোন মোডে:</strong> এটি <strong>Privileged EXEC mode</strong> (<span class="mono">Router#</span>)-এ ব্যবহৃত হয় — Global Configuration mode থেকে <span class="mono">exit</span> করে Privileged mode-এ ফিরে এসে এই কমান্ড চালাতে হয়।</p>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">৬. "no shutdown" কমান্ড কেন ব্যবহার করা হয়?</div>
+    <div class="a">
+      <p>ডিফল্টভাবে (নিরাপত্তার কারণে) Router-এর সব ইন্টারফেস <strong>administratively shutdown (down)</strong> অবস্থায় থাকে। IP address কনফিগার করার পরও, <span class="mono">no shutdown</span> কমান্ড না দিলে ইন্টারফেসটি কার্যকর (active) হবে না — কোনো ট্রাফিক পাঠানো/গ্রহণ করা যাবে না।</p>
+      <p><span class="mono">no shutdown</span> কমান্ড দিলে ইন্টারফেসটি administratively up হয়ে অপারেশনাল হয়ে যায় — তখনই সেই ইন্টারফেস দিয়ে প্রকৃত ডেটা ট্রান্সমিশন সম্ভব হয়।</p>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- CHEAT SHEET -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="cheat">কুইক রিভিশন / কমান্ড চিটশিট (Lab 1–4)</h2>
+  <table class="cheat-table">
+    <tr><th>কমান্ড</th><th>ব্যবহার</th></tr>
+    <tr><td class="cmd">ipconfig / ipconfig /all</td><td>PC-এর IP configuration দেখা (Lab-1)</td></tr>
+    <tr><td class="cmd">ping &lt;IP&gt; / ping 127.0.0.1</td><td>Connectivity / loopback যাচাই (Lab-1)</td></tr>
+    <tr><td class="cmd">enable</td><td>User EXEC → Privileged EXEC</td></tr>
+    <tr><td class="cmd">configure terminal</td><td>Privileged EXEC → Global Config</td></tr>
+    <tr><td class="cmd">hostname &lt;name&gt;</td><td>Router/Switch-এর নাম পরিবর্তন</td></tr>
+    <tr><td class="cmd">interface &lt;type&gt; &lt;number&gt;</td><td>একটি নির্দিষ্ট ইন্টারফেসে প্রবেশ (Interface Mode)</td></tr>
+    <tr><td class="cmd">ip address &lt;ip&gt; &lt;mask&gt;</td><td>ইন্টারফেসে IP address ও subnet mask অ্যাসাইন</td></tr>
+    <tr><td class="cmd">no shutdown</td><td>ইন্টারফেস administratively up (active) করা</td></tr>
+    <tr><td class="cmd">show ip route</td><td>Routing table দেখা</td></tr>
+    <tr><td class="cmd">show running-config</td><td>বর্তমান সক্রিয় (RAM-এর) configuration দেখা</td></tr>
+    <tr><td class="cmd">show startup-config</td><td>NVRAM-এ সেভ করা configuration দেখা</td></tr>
+    <tr><td class="cmd">copy running-config startup-config</td><td>Running-config-কে স্থায়ীভাবে NVRAM-এ সেভ করা</td></tr>
+    <tr><td class="cmd">exit</td><td>এক ধাপ উপরের মোডে ফিরে যাওয়া</td></tr>
+  </table>
+
+  <div class="box box-tip">
+    <div class="box-title">🎯 শেষ মুহূর্তের এক্সাম-চেকলিস্ট</div>
+    <ul style="margin:.3rem 0 0;">
+      <li>Class A/B/C-এর রেঞ্জ, ডিফল্ট মাস্ক, ও \(2^n\) / \(2^n-2\) সূত্র মুখস্থ আছে তো?</li>
+      <li>Block-size পদ্ধতিতে Network/Broadcast address বের করা প্র্যাকটিস করা হয়েছে তো?</li>
+      <li>IOS-এর ৪টি মোড ও তাদের prompt (<span class="mono">&gt;</span>, <span class="mono">#</span>, <span class="mono">(config)#</span>, <span class="mono">(config-if)#</span>) গুলিয়ে ফেলবে না তো?</li>
+      <li>Running-config vs Startup-config এবং কেন <span class="mono">copy run start</span> দরকার — এটা সবচেয়ে বেশি জিজ্ঞেস হয়!</li>
+      <li>Straight-through vs Crossover কেবল কখন ব্যবহার হয় সেটা মনে আছে তো?</li>
+    </ul>
+  </div>
+
+  <div class="footer-note">
+    এই গাইডটি তোমার আপলোড করা <em>Computer Networks Laboratory Manual V3.0 (Fall-2021)</em>-এর Lab 1–4 অংশ থেকে তৈরি করা হয়েছে। সব সাবনেটিং হিসাব ম্যানুয়ালি ধাপে ধাপে যাচাই করা হয়েছে।
+  </div>
+
+</div>
+</main>
+</div>
+
+<script>
+// ---- progress bar ----
+const progressBar = document.getElementById('progress-bar');
+function updateProgress(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+}
+window.addEventListener('scroll', updateProgress);
+updateProgress();
+
+// ---- mobile sidebar toggle ----
+const sidebar = document.getElementById('sidebar');
+const toggleBtn = document.getElementById('sidebarToggle');
+toggleBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+document.querySelectorAll('.sidebar a').forEach(a => {
+  a.addEventListener('click', () => sidebar.classList.remove('open'));
+});
+
+// ---- scrollspy ----
+const allLinks = Array.from(document.querySelectorAll('.toc-lab, .toc-sub a'));
+const sectionIds = allLinks.map(a => a.getAttribute('href').slice(1));
+const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+function onScrollSpy(){
+  let currentId = sections[0] ? sections[0].id : null;
+  const scrollPos = window.scrollY + 120;
+  for (const sec of sections){
+    if (sec.offsetTop <= scrollPos) currentId = sec.id;
+  }
+  allLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+  });
+}
+window.addEventListener('scroll', onScrollSpy);
+onScrollSpy();
+</script>
+
+</body>
+</html>
