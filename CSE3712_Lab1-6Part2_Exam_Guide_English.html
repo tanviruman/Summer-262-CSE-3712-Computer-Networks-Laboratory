@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 3712 — Computer Networks Lab | Lab 1 – 6(Part-2) Exam Prep Guide</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" defer></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --navy-950:#060a13;
+  --navy-900:#0b1220;
+  --navy-800:#111b30;
+  --navy-700:#182746;
+  --border:#233257;
+  --border-soft:#1a2745;
+  --text:#e8edf7;
+  --muted:#93a1c2;
+  --gold:#d9b04a;
+  --gold-soft:#f0d38a;
+  --teal:#33d6c0;
+  --teal-soft:#9cf0e4;
+  --amber:#e0965a;
+  --danger:#ff8181;
+  --code-bg:#0a1220;
+  --maxw:800px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--navy-950);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}
+h1,h2,h3,h4{
+  font-family:'Sora',sans-serif;
+  color:var(--gold-soft);
+  line-height:1.3;
+  letter-spacing:.2px;
+}
+code, .mono, .device, .ip, pre, .cmd{
+  font-family:'JetBrains Mono',monospace;
+}
+a{color:var(--teal-soft);}
+
+/* ---------- progress bar ---------- */
+#progress-bar{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--teal));
+  z-index:1000; transition:width .1s ease-out;
+}
+
+/* ---------- layout ---------- */
+.layout{ display:flex; min-height:100vh; }
+.sidebar{
+  width:290px; flex-shrink:0;
+  background:var(--navy-900);
+  border-right:1px solid var(--border-soft);
+  position:fixed; top:0; left:0; bottom:0;
+  overflow-y:auto; padding:1.4rem 1.1rem 3rem;
+  z-index:900;
+}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+.sidebar-brand{
+  font-family:'Sora',sans-serif; font-weight:700; font-size:1rem;
+  color:var(--gold-soft); margin-bottom:.15rem;
+}
+.sidebar-sub{ color:var(--muted); font-size:.78rem; margin-bottom:1.3rem; }
+.toc-group{ margin-bottom:1rem; }
+.toc-group > a.toc-lab{
+  display:block; font-family:'Sora',sans-serif; font-weight:600; font-size:.86rem;
+  color:var(--text); text-decoration:none; padding:.35rem .5rem; border-radius:6px;
+  border-left:3px solid transparent;
+}
+.toc-group > a.toc-lab:hover, .toc-group > a.toc-lab.active{
+  color:var(--gold-soft); background:var(--navy-800); border-left-color:var(--gold);
+}
+.toc-sub{ list-style:none; margin:.2rem 0 0; padding-left:.9rem; border-left:1px solid var(--border-soft); }
+.toc-sub li a{
+  display:block; font-size:.78rem; color:var(--muted); text-decoration:none;
+  padding:.28rem .5rem; border-radius:6px;
+}
+.toc-sub li a:hover, .toc-sub li a.active{ color:var(--teal-soft); background:var(--navy-800); }
+
+.content{ margin-left:290px; flex:1; padding:2.6rem 2.2rem 6rem; display:flex; justify-content:center; }
+.content-inner{ max-width:var(--maxw); width:100%; }
+
+.sidebar-toggle{
+  display:none; position:fixed; top:.8rem; left:.8rem; z-index:1001;
+  background:var(--navy-800); color:var(--gold-soft); border:1px solid var(--border);
+  border-radius:8px; padding:.5rem .8rem; font-family:'Sora',sans-serif; font-size:.82rem;
+  cursor:pointer;
+}
+
+@media (max-width:920px){
+  .sidebar{ transform:translateX(-100%); transition:transform .25s ease; box-shadow:0 0 40px rgba(0,0,0,.5); }
+  .sidebar.open{ transform:translateX(0); }
+  .content{ margin-left:0; padding:4.4rem 1.1rem 5rem; }
+  .sidebar-toggle{ display:block; }
+}
+
+/* ---------- typography blocks ---------- */
+.cover{
+  border-bottom:1px solid var(--border-soft); padding-bottom:1.6rem; margin-bottom:2.4rem;
+}
+.cover .eyebrow{ color:var(--teal-soft); font-size:.85rem; margin-bottom:.4rem; }
+.cover h1{ font-size:1.9rem; margin:.2rem 0 .6rem; }
+.cover p{ color:var(--muted); margin:0; }
+
+h2.lab-title{
+  font-size:1.5rem; margin-top:3.2rem; padding-top:1.2rem; border-top:1px solid var(--border-soft);
+}
+h3{ font-size:1.15rem; margin-top:2.1rem; color:var(--teal-soft); }
+h4{ font-size:1rem; margin-top:1.4rem; color:var(--gold-soft); }
+p{ margin:.7rem 0; }
+ul,ol{ padding-left:1.3rem; }
+li{ margin:.35rem 0; }
+
+table{ width:100%; border-collapse:collapse; margin:1.1rem 0; font-size:.88rem; }
+th,td{ border:1px solid var(--border); padding:.55rem .7rem; text-align:left; vertical-align:top; }
+th{ background:var(--navy-800); color:var(--gold-soft); font-family:'Sora',sans-serif; font-weight:600; }
+tr:nth-child(even) td{ background:rgba(255,255,255,.015); }
+td .mono{ font-size:.82rem; color:var(--teal-soft); }
+
+pre{
+  background:var(--code-bg); border:1px solid var(--border); border-radius:8px;
+  padding:.9rem 1rem; overflow-x:auto; font-size:.83rem; color:#cfe8e0; line-height:1.6;
+}
+code.inline{ background:var(--navy-800); border:1px solid var(--border); border-radius:4px; padding:.1rem .35rem; font-size:.85em; color:var(--teal-soft); }
+
+.box{ border-radius:10px; padding:1rem 1.2rem; margin:1.2rem 0; border:1px solid var(--border); }
+.box-tip{ background:rgba(51,214,192,.06); border-color:rgba(51,214,192,.35); }
+.box-tip .box-title{ color:var(--teal-soft); }
+.box-trap{ background:rgba(255,129,129,.06); border-color:rgba(255,129,129,.35); }
+.box-trap .box-title{ color:var(--danger); }
+.box-gap{ background:rgba(224,150,90,.07); border-color:rgba(224,150,90,.4); }
+.box-gap .box-title{ color:var(--amber); }
+.box-title{ font-family:'Sora',sans-serif; font-weight:700; font-size:.85rem; margin-bottom:.4rem; text-transform:none; }
+
+.answer-card{
+  background:var(--navy-800); border:1px solid var(--border); border-left:3px solid var(--gold);
+  border-radius:8px; padding:.9rem 1.1rem; margin:.9rem 0;
+}
+.answer-card .q{ font-family:'Sora',sans-serif; color:var(--gold-soft); font-weight:600; font-size:.92rem; margin-bottom:.4rem; }
+.answer-card .a{ font-size:.92rem; }
+.answer-card .a p{ margin:.4rem 0; }
+
+.formula{ background:var(--code-bg); border:1px dashed var(--border); border-radius:8px; padding:.8rem 1rem; margin:.8rem 0; text-align:center; }
+
+/* ---------- diagrams ---------- */
+.diagram-wrap{ background:var(--navy-900); border:1px solid var(--border-soft); border-radius:12px; padding:1.6rem 1rem 1.2rem; margin:1.4rem 0; overflow-x:auto; }
+.diagram-caption{ text-align:center; color:var(--muted); font-size:.78rem; margin-top:.8rem; }
+.device{
+  display:inline-block; border:1.5px solid var(--border); background:var(--navy-800);
+  border-radius:8px; padding:.5rem .8rem; font-size:.74rem; text-align:center; line-height:1.5; white-space:nowrap;
+}
+.device .ip{ display:block; color:var(--teal-soft); font-size:.7rem; }
+.device.router{ border-color:var(--gold); }
+.device.router .lbl{ color:var(--gold-soft); font-weight:700; }
+.device.switch{ border-color:var(--teal); }
+.device.switch .lbl{ color:var(--teal-soft); font-weight:700; }
+.device.hub{ border-color:var(--amber); }
+.device.hub .lbl{ color:var(--amber); font-weight:700; }
+.device.pc .lbl{ color:var(--text); font-weight:600; }
+
+.fan{ display:flex; flex-direction:column; align-items:center; min-width:230px; }
+.fan-branches{ display:flex; justify-content:center; gap:.9rem; border-top:2px solid var(--border); margin-top:18px; padding-top:18px; position:relative; }
+.fan-branches::before{ content:''; position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:2px; height:18px; background:var(--border); }
+.fan-branch{ position:relative; }
+.fan-branch::before{ content:''; position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:2px; height:18px; background:var(--border); }
+
+.topo-row{ display:flex; align-items:flex-start; justify-content:center; gap:.4rem; flex-wrap:wrap; }
+.connector{ display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:42px; min-width:64px; }
+.conn-line{ width:100%; height:2px; background:var(--border); }
+.conn-label{ font-size:.66rem; color:var(--muted); margin-bottom:4px; white-space:nowrap; text-align:center; }
+
+.bus-devices{ display:flex; justify-content:space-around; position:relative; padding-bottom:20px; gap:.6rem; flex-wrap:wrap; }
+.bus-devices .device{ position:relative; }
+.bus-devices .device::after{ content:''; position:absolute; bottom:-20px; left:50%; width:2px; height:20px; background:var(--border); }
+.bus-line{ height:2px; background:var(--border); margin:0 6%; }
+.bus-hub-label{ text-align:center; margin-top:.7rem; }
+
+.legend{ display:flex; gap:1.2rem; flex-wrap:wrap; justify-content:center; margin-top:1rem; font-size:.72rem; color:var(--muted); }
+.legend span{ display:inline-flex; align-items:center; gap:.35rem; }
+.legend i{ width:10px; height:10px; border-radius:3px; display:inline-block; }
+
+.cheat-table td.cmd{ color:var(--teal-soft); font-size:.8rem; }
+
+hr.sep{ border:none; border-top:1px solid var(--border-soft); margin:2.4rem 0; }
+
+.footer-note{ color:var(--muted); font-size:.8rem; text-align:center; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-soft); }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button class="sidebar-toggle" id="sidebarToggle">☰ Menu</button>
+
+<div class="layout">
+
+<!-- ============ SIDEBAR ============ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">CSE 3712 — Computer Networks Lab</div>
+  <div class="sidebar-sub">Lab 1 – 6(Part-2) Exam Prep Guide</div>
+
+  <div class="toc-group">
+    <a href="#intro" class="toc-lab">Introduction</a>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab1" class="toc-lab">Lab 1 — Network Components</a>
+    <ul class="toc-sub">
+      <li><a href="#lab1-fund">Network Basics (Class Slides)</a></li>
+      <li><a href="#lab1-end">End &amp; Intermediate Devices</a></li>
+      <li><a href="#lab1-media">Media (NIC, Transmission)</a></li>
+      <li><a href="#lab1-ip">IP / Subnet / Gateway / MAC</a></li>
+      <li><a href="#lab1-cmd">ipconfig and ping</a></li>
+      <li><a href="#lab1-qa">Possible Exam Questions</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab2" class="toc-lab">Lab 2 — IP Addressing &amp; Subnetting</a>
+    <ul class="toc-sub">
+      <li><a href="#lab2-class">IPv4 Class Table</a></li>
+      <li><a href="#lab2-method">How to Solve Subnetting</a></li>
+      <li><a href="#lab2-2a">Part-2(A) Solved</a></li>
+      <li><a href="#lab2-2b">Part-2(B) Solved</a></li>
+      <li><a href="#lab2-3a">Part-3(A) — Design</a></li>
+      <li><a href="#lab2-3b">Part-3(B) — 186.111.0.0</a></li>
+      <li><a href="#lab2-3c">Part-3(C) — 8 Questions</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab3" class="toc-lab">Lab 3 — Intro to Packet Tracer</a>
+    <ul class="toc-sub">
+      <li><a href="#lab3-symbol">Device Symbols</a></li>
+      <li><a href="#lab3-cable">Cable Types</a></li>
+      <li><a href="#lab3-topo">Hub &amp; Switch Topology</a></li>
+      <li><a href="#lab3-compare">Hub vs Switch — Key Question</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab4" class="toc-lab">Lab 4 — Router Configuration</a>
+    <ul class="toc-sub">
+      <li><a href="#lab4-modes">IOS Command Modes</a></li>
+      <li><a href="#lab4-pt">Accessing PT Terminal</a></li>
+      <li><a href="#lab4-topo">Topology</a></li>
+      <li><a href="#lab4-config">Configuration Step-by-Step</a></li>
+      <li><a href="#lab4-qa">Part-4 Q&amp;A (6 Questions)</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab5" class="toc-lab">Lab 5 — Static/Default/RIP Routing</a>
+    <ul class="toc-sub">
+      <li><a href="#lab5-bg">Static &amp; Default Route — Theory</a></li>
+      <li><a href="#lab5-topo">Topology &amp; Counting Networks</a></li>
+      <li><a href="#lab5-unknown">Unknown Network Table (R1/R2/R3)</a></li>
+      <li><a href="#lab5-config">Static/Default Route Config</a></li>
+      <li><a href="#lab5-rip">RIP Configuration</a></li>
+      <li><a href="#lab5-qa">Possible Q&amp;A</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab6a" class="toc-lab">Lab 6(Part-1) — DHCP</a>
+    <ul class="toc-sub">
+      <li><a href="#lab6a-bg">DHCP Theory &amp; the DORA Process</a></li>
+      <li><a href="#lab6a-config">DHCP Pool Configuration</a></li>
+      <li><a href="#lab6a-qa">Possible Q&amp;A</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#lab6b" class="toc-lab">Lab 6(Part-2) — Wireshark</a>
+    <ul class="toc-sub">
+      <li><a href="#lab6b-basics">Intro to Wireshark &amp; Sniffing</a></li>
+      <li><a href="#lab6b-panels">The Three Panels &amp; Filters</a></li>
+      <li><a href="#lab6b-http">HTTP vs HTTPS Analysis</a></li>
+      <li><a href="#lab6b-qa">Possible Q&amp;A</a></li>
+    </ul>
+  </div>
+
+  <div class="toc-group">
+    <a href="#cheat" class="toc-lab">Quick Revision / Command Sheet</a>
+  </div>
+</nav>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main class="content">
+<div class="content-inner">
+
+  <div class="cover" id="intro">
+    <div class="eyebrow">UIU · School of Science &amp; Engineering · Computer Networks Laboratory (V3.0) · Section J</div>
+    <h1>Lab 1 – 6(Part-2) Exam Prep Guide</h1>
+    <p>This guide explains, in simple English, everything from <strong>Lab work-1</strong> to <strong>Lab work-6 (Part-2)</strong> in your uploaded lab manual and class slides. It solves every blank question and calculation in the manual, step by step, and gives ready answers for short-question exams. It covers: Network Components, IP/Subnetting, Packet Tracer, Router Configuration, Static/Default/RIP Routing, DHCP, and Wireshark. Every calculation has been checked step by step. Wherever the manual is unclear or missing information, that is clearly marked in a separate <span style="color:var(--amber)">"Gap"</span> box. Only your uploaded manual and slides were used — no outside source was used.</p>
+    <div class="box box-tip" style="margin-top:1.2rem;">
+      <div class="box-title">🎯 How to use this guide</div>
+      <p>For each lab, first the manual's theory is explained in simple words, then every blank/question part of the manual is solved, and at the end, the "Possible Exam Questions" section gives answers to questions that could come directly in the exam. At the very end there is a command cheat sheet and a final checklist for all labs — right before the exam, revising just these two sections should be enough.</p>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 1 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab1">Lab 1: Understanding Network, Network Components &amp; TCP/IP Properties</h2>
+  <p><strong>Objective:</strong> Recognize network components, understand IP address / subnet mask / default gateway / MAC address, use Windows tools to find network configuration, and check connectivity using the <code class="inline">ping</code> command.</p>
+
+  <h3 id="lab1-fund">1.0 Network Basics (from Class Slides — can appear as theory in the exam)</h3>
+  <p>Before the lab manual starts, some basic theory was taught in class. It is summarized here — these definitions can come directly as short questions.</p>
+
+  <h4>Types of Networks</h4>
+  <table>
+    <tr><th>Type</th><th>Full Form</th><th>Explanation</th></tr>
+    <tr><td class="mono">LAN</td><td>Local Area Network</td><td>A network in a small, limited area (like one building or campus) — the most common type.</td></tr>
+    <tr><td class="mono">WAN</td><td>Wide Area Network</td><td>A network spread over a large geographic area (city/country/continent) — connects multiple LANs together.</td></tr>
+    <tr><td class="mono">MAN</td><td>Metropolitan Area Network</td><td>A network that covers one city or metropolitan area — bigger than a LAN, smaller than a WAN.</td></tr>
+    <tr><td class="mono">WLAN</td><td>Wireless LAN</td><td>A LAN built using wireless technology (Wi-Fi).</td></tr>
+    <tr><td class="mono">SAN</td><td>Storage Area Network</td><td>A dedicated, high-speed network that connects storage devices to servers.</td></tr>
+  </table>
+
+  <h4>Three Categories of Network Components</h4>
+  <p>The parts (components) of a network can be split into three groups — <strong>Devices, Media, Services</strong>.</p>
+  <ul>
+    <li><strong>End Device (examples):</strong> computers (desktop, laptop), servers, network printers, VoIP phones, TelePresence endpoints, security cameras, mobile handheld devices (smartphones, tablets, PDAs, wireless card readers, barcode scanners).</li>
+    <li><strong>Intermediate Device (examples):</strong> Network Access Device (Switch, Wireless Access Point), Internetworking Device (Router), Security Device (Firewall).</li>
+  </ul>
+  <div class="box box-tip">
+    <div class="box-title">💡 Notice this</div>
+    <p>A Firewall is a <strong>Security Device</strong>, which is a type of Intermediate Device — calling it an End Device by mistake is a common error.</p>
+  </div>
+
+  <h4>Types of Address (Network Address)</h4>
+  <table>
+    <tr><th>Address</th><th>Details</th></tr>
+    <tr><td class="mono">IP Address (IPv4)</td><td><strong>32 bits</strong> long, written in dotted-decimal format (like <span class="mono">192.168.1.1</span> → in binary <span class="mono">11000000.10101000.00000001.00000001</span>). Command: <span class="mono">ipconfig</span> (Windows) / <span class="mono">ifconfig</span> (Linux).</td></tr>
+    <tr><td class="mono">IP Address (IPv6)</td><td><strong>128 bits</strong> long, written in hexadecimal, separated by colons (:) (like <span class="mono">2001:0db8:85a3:0000:0000:8a2e:0370:7334</span>).</td></tr>
+    <tr><td class="mono">MAC / Physical Address</td><td>A <strong>48-bit</strong> hexadecimal unique identifier (like <span class="mono">00:0a:95:9d:68:16</span>). The first 3 octets (24 bits) show the manufacturer ID (OUI) — for example, Dell: <span class="mono">00-14-22</span>, Cisco: <span class="mono">00-40-96</span>. Command: <span class="mono">ipconfig /all</span> shows Host name, IP, and MAC address together.</td></tr>
+  </table>
+
+  <h4>Connectivity Test Commands (PC Commands)</h4>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td class="mono">ipconfig / ifconfig</td><td>Shows your own IP configuration (Windows/Linux).</td></tr>
+    <tr><td class="mono">ipconfig /all</td><td>Shows detailed info (Host name, MAC, DNS, etc.).</td></tr>
+    <tr><td class="mono">ping</td><td>Packet Internet Groper — tests connectivity with a target host.</td></tr>
+    <tr><td class="mono">tracert</td><td>Shows the path (hop-by-hop route) a packet takes from source to destination.</td></tr>
+  </table>
+
+  <h3 id="lab1-end">1.1 End Devices and Intermediate Devices</h3>
+  <table>
+    <tr><th>Device</th><th>Explanation</th></tr>
+    <tr><td class="mono">Server</td><td>A computer that <em>serves</em> data or a service to other computers/users. When a web page is requested, the server receives the request and sends back a response.</td></tr>
+    <tr><td class="mono">Client</td><td>The device that sends a request to the server and receives the response. When a Server and Client work together, this is called a <strong>client-server network</strong>.</td></tr>
+    <tr><td class="mono">Hub</td><td>A <strong>Layer 1 (Physical)</strong> device — it has no intelligence. When data arrives on one port, it <strong>broadcasts it to all ports</strong> (multiport repeater). Each device checks for itself if the data is meant for it — if not, it drops it. All ports share the same collision domain, so it is rarely used now.</td></tr>
+    <tr><td class="mono">Switch</td><td>A <strong>Layer 2 (Data Link)</strong> device — it looks at the source/destination MAC address of an incoming packet and sends it only to the correct port, instead of broadcasting. It is also called a Switching hub / Bridging hub / MAC Bridge.</td></tr>
+    <tr><td class="mono">Router</td><td>A <strong>Layer 3 (Network)</strong> device — it uses logical (IP) addresses to route packets from one network to a different network. It can connect any type of network — wired or wireless.</td></tr>
+  </table>
+
+  <h3 id="lab1-media">1.2 Media</h3>
+  <ul>
+    <li><strong>NIC (Network Interface Card):</strong> Physically connects a computer to the network. Without it, a device cannot join a network. Almost all modern motherboards have it built-in (because Ethernet is cheap and popular).</li>
+    <li><strong>Transmission Media:</strong> The medium through which data travels from one device to another —
+      <ul>
+        <li><em>Physical (Guided):</em> fiber optic cable, coaxial cable, twisted pair, etc. (through wires).</li>
+        <li><em>Wireless (Unguided):</em> infra-red, microwave, radio wave, etc. (without wires).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3 id="lab1-ip">1.3 IP Address, Subnet Mask, Default Gateway, MAC Address</h3>
+  <p>From the manual's example: Network <span class="mono">192.168.1.0</span>, Mask <span class="mono">255.255.255.0</span>, Router Port-1 = <span class="mono">192.168.1.1</span>, PC-1/2/3 = <span class="mono">.10 / .11 / .12</span> — all with mask <span class="mono">255.255.255.0</span>.</p>
+  <ul>
+    <li><strong>Subnet Mask:</strong> Separates which part of an IP address is the Network part and which part is the Host part. Every device on the same network must have the same subnet mask.</li>
+    <li><strong>Rule to find the Network/Subnet Address:</strong> Set the host part of the Gateway's IP to 0, and you get the network address. Example: if the Gateway IP is <span class="mono">192.168.1.101</span> with mask <span class="mono">/24</span>, the first 3 bytes are the network part, so setting the last byte to 0 gives network address <span class="mono">192.168.1.0</span>.</li>
+    <li><strong>Rule to check IP addresses:</strong> The Network portion (in the example, <span class="mono">192.168.1</span>) must be the same for every device in the subnet. The Host portion (last byte) must be different for every device — no duplicates allowed.</li>
+    <li><strong>Default Gateway:</strong> For every device in a subnet (except the gateway machine itself), the default gateway is the IP address of that subnet's gateway machine (router interface). The gateway machine itself uses the gateway of the network above it (usually an ISP).</li>
+    <li><strong>MAC Address:</strong> The physical (hardware) address of the NIC. The first 3 hex pairs (3 bytes = OUI) identify the manufacturer — so devices from the same vendor share the same first 3 pairs.</li>
+  </ul>
+
+  <h3 id="lab1-cmd">1.4 ipconfig and ping Commands</h3>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td class="mono">ipconfig</td><td>Shows the IP address, subnet mask, and default gateway.</td></tr>
+    <tr><td class="mono">ipconfig /all</td><td>Shows detailed info — Host name, Physical (MAC) address, NIC model (Description), DNS server, etc.</td></tr>
+    <tr><td class="mono">ping &lt;IP&gt;</td><td>Uses ICMP echo request/reply to check physical connectivity. Sends 4 requests to show reliability.</td></tr>
+    <tr><td class="mono">ping 127.0.0.1</td><td>The <strong>Loopback</strong> address — pinging your own computer. If successful, it means TCP/IP is properly installed and working on the local machine (this traffic never actually leaves the NIC).</td></tr>
+  </table>
+  <div class="box box-tip">
+    <div class="box-title">💡 Easy way to remember</div>
+    <p>Successful ping to default gateway = connectivity to the local network + router is fine. Successful ping to another PC = physical connectivity within the same network is fine. Successful loopback ping = the TCP/IP stack on your own machine is fine (it does NOT test the network!).</p>
+  </div>
+
+  <h3 id="lab1-qa">1.5 Possible Exam Questions &amp; Answers</h3>
+  <div class="answer-card">
+    <div class="q">Q1. What is the main difference between a Hub and a Switch?</div>
+    <div class="a">
+      <p>A Hub broadcasts data out of all ports (Layer 1, no intelligence, one single collision domain). A Switch looks at the MAC address and sends data only out of the correct port (Layer 2, each port is its own collision domain, more efficient and more secure).</p>
+    </div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q2. Why is a Router needed, and which layer does it work at?</div>
+    <div class="a"><p>A Router is needed to connect different networks (LAN-LAN or LAN-WAN) and to route packets to the correct network based on their IP address. It works at the Network Layer (Layer 3 of the OSI model).</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q3. For two devices to be on the same network, what must match and what must not match in their IP addresses?</div>
+    <div class="a"><p>The Network portion (the part decided by the subnet mask) must be the same, and the subnet mask itself must be the same. But the Host portion must be different (no duplicate IPs allowed).</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q4. What is the difference between LAN, WAN, and MAN?</div>
+    <div class="a"><p>A LAN is a network in a small, limited area (one building/campus). A WAN is spread over a much larger geographic area (multiple cities/countries) and connects multiple LANs. A MAN sits in between — it covers one city or metropolitan area.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q5. What is the difference between IPv4 and IPv6?</div>
+    <div class="a"><p>IPv4 is 32 bits long, written in dotted-decimal format (like 192.168.1.1). IPv6 is 128 bits long, written as hexadecimal numbers separated by colons (like 2001:0db8:...). IPv6 was mainly created to solve the problem of IPv4 addresses running out.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q6. What do the first three octets of a MAC address show?</div>
+    <div class="a"><p>A MAC address is 48-bit hexadecimal, and its first three octets (24 bits) are called the <strong>OUI (Organizationally Unique Identifier)</strong> — this shows the manufacturer of the device. For example, Dell devices start with 00-14-22, and Cisco devices start with 00-40-96.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q7. Give examples of End Devices and Intermediate Devices.</div>
+    <div class="a"><p><strong>End Device:</strong> desktop/laptop, server, network printer, VoIP phone, security camera, mobile handheld device. <strong>Intermediate Device:</strong> Switch and Wireless Access Point (Network Access Device), Router (Internetworking Device), Firewall (Security Device).</p></div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 2 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab2">Lab 2: IP Addressing and Subnetting</h2>
+  <p><strong>Objective:</strong> Learn IPv4 addressing and subnetting concepts, and design an IP addressing scheme for an enterprise network. <strong>This lab is the most important for the exam — because it needs direct calculation.</strong></p>
+
+  <h3 id="lab2-class">2.1 IPv4 Address Class Table</h3>
+  <table>
+    <tr><th>Class</th><th>1st Octet Range</th><th>N / H Layout</th><th>Default Subnet Mask</th><th>Networks / Hosts</th></tr>
+    <tr><td>A</td><td class="mono">1 – 127</td><td class="mono">N.H.H.H</td><td class="mono">255.0.0.0 (/8)</td><td>128 networks (\(2^7\)), 16,777,214 hosts/net (\(2^{24}-2\))</td></tr>
+    <tr><td>B</td><td class="mono">128 – 191</td><td class="mono">N.N.H.H</td><td class="mono">255.255.0.0 (/16)</td><td>16,384 networks (\(2^{14}\)), 65,534 hosts/net (\(2^{16}-2\))</td></tr>
+    <tr><td>C</td><td class="mono">192 – 223</td><td class="mono">N.N.N.H</td><td class="mono">255.255.255.0 (/24)</td><td>2,097,150 networks (\(2^{21}\)), 254 hosts/net (\(2^{8}-2\))</td></tr>
+  </table>
+  <div class="box box-trap">
+    <div class="box-title">⚠️ Exam Trap</div>
+    <p>Class A's range is said to be 1–127, but <strong>127.x.x.x</strong> is actually reserved — it is used for loopback testing (like <span class="mono">127.0.0.1</span>). So the real usable Class A range is 1–126. If a question gives an IP starting with 127, mentioning this point will get extra marks.</p>
+  </div>
+
+  <h3 id="lab2-method">2.2 Rules for Solving Subnetting (Block-size / Magic Number Method)</h3>
+  <p>Every subnetting question can be solved in these 4 steps:</p>
+  <ol>
+    <li><strong>Find the Class</strong> — look at the first octet (using the table above) and note its default network/host bits and default mask.</li>
+    <li><strong>Find the borrowed bits</strong> — subtract the default class CIDR from the given subnet mask's CIDR (/n). <div class="formula">\(\text{Borrowed bits} = \text{Given CIDR} - \text{Default class CIDR}\)</div></li>
+    <li><strong>Find the block size</strong> — in the octet where the mask value is not 255: <div class="formula">\(\text{Block size} = 256 - (\text{Subnet mask value in that octet})\)</div> Use multiples of this block size (0, block, 2×block, ...) to find which range the given IP falls into — the start of that range is the <strong>Network Address</strong>, and the number just before the next multiple is the <strong>Broadcast Address</strong>.</li>
+    <li><strong>Find the number of subnets and usable hosts:</strong>
+      <div class="formula">\(\text{Total Subnets} = 2^{\text{borrowed bits}}\) &nbsp; and &nbsp; \(\text{Usable Hosts per Subnet} = 2^{\text{remaining host bits}} - 2\)</div>
+      (We subtract 2 because, in every subnet, the first IP = Network address and the last IP = Broadcast address — these two cannot be used as hosts.)
+    </li>
+  </ol>
+
+  <h3 id="lab2-2a">2.3 Part-2(A) — Solved (classful, no subnet mask given)</h3>
+  <table>
+    <tr><th>IP Address</th><th>Class</th><th>Net/Host bits</th><th>Default Mask</th><th>Usable Hosts</th><th>Network Address</th><th>Broadcast Address</th></tr>
+    <tr><td class="mono">207.21.54.240</td><td>C</td><td>24 / 8</td><td class="mono">255.255.255.0</td><td>254</td><td class="mono">207.21.54.0</td><td class="mono">207.21.54.255</td></tr>
+    <tr><td class="mono">60.41.211.5</td><td>A</td><td>8 / 24</td><td class="mono">255.0.0.0</td><td>16,777,214</td><td class="mono">60.0.0.0</td><td class="mono">60.255.255.255</td></tr>
+    <tr><td class="mono">190.101.2.199</td><td>B</td><td>16 / 16</td><td class="mono">255.255.0.0</td><td>65,534</td><td class="mono">190.101.0.0</td><td class="mono">190.101.255.255</td></tr>
+  </table>
+  <p style="font-size:.85rem;color:var(--muted)">For each one, the host part is set to all 0s (Network) or all 1s (Broadcast) — applying the 4-step method above directly.</p>
+
+  <h3 id="lab2-2b">2.4 Part-2(B) — Solved (subnet mask is given)</h3>
+
+  <h4>1. Address: 207.21.54.140 &nbsp;|&nbsp; Subnet Mask: 255.255.255.224</h4>
+  <table>
+    <tr><td>Class</td><td>C (207 → 192-223)</td></tr>
+    <tr><td>Default class Host/Network bits</td><td>8 / 24</td></tr>
+    <tr><td>Default Subnet Mask</td><td class="mono">255.255.255.0 (/24)</td></tr>
+    <tr><td>Given Mask CIDR</td><td class="mono">/27</td></tr>
+    <tr><td>Total Subnet Bits (borrowed)</td><td>27 − 24 = <strong>3 bits</strong></td></tr>
+    <tr><td>Block size (4th octet)</td><td>256 − 224 = 32 → multiples: 0,32,64,96,<strong>128</strong>,160...</td></tr>
+    <tr><td>Network Address</td><td class="mono">207.21.54.128</td><td></td></tr>
+    <tr><td>Broadcast Address</td><td class="mono">207.21.54.159</td></tr>
+    <tr><td>Total Number of Subnets</td><td>\(2^3=8\)</td></tr>
+    <tr><td>Usable IPs per Subnet</td><td>remaining host bits = 8−3=5 → \(2^5-2=30\)</td></tr>
+  </table>
+
+  <h4>2. Address: 60.41.211.5 &nbsp;|&nbsp; Subnet Mask: 255.255.255.0</h4>
+  <table>
+    <tr><td>Class</td><td>A (60 → 1-127)</td></tr>
+    <tr><td>Default class Host/Network bits</td><td>24 / 8</td></tr>
+    <tr><td>Default Subnet Mask</td><td class="mono">255.0.0.0 (/8)</td></tr>
+    <tr><td>Given Mask CIDR</td><td class="mono">/24</td></tr>
+    <tr><td>Total Subnet Bits (borrowed)</td><td>24 − 8 = <strong>16 bits</strong></td></tr>
+    <tr><td>Network Address</td><td class="mono">60.41.211.0</td></tr>
+    <tr><td>Broadcast Address</td><td class="mono">60.41.211.255</td></tr>
+    <tr><td>Total Number of Subnets</td><td>\(2^{16}=65{,}536\)</td></tr>
+    <tr><td>Usable IPs per Subnet</td><td>remaining host bits = 32−24=8 → \(2^8-2=254\)</td></tr>
+  </table>
+
+  <h4>3. Address: 182.191.25.11 &nbsp;|&nbsp; Subnet Mask: 255.255.254.0</h4>
+  <table>
+    <tr><td>Class</td><td>B (182 → 128-191)</td></tr>
+    <tr><td>Default class Host/Network bits</td><td>16 / 16</td></tr>
+    <tr><td>Default Subnet Mask</td><td class="mono">255.255.0.0 (/16)</td></tr>
+    <tr><td>Given Mask CIDR</td><td class="mono">/23</td></tr>
+    <tr><td>Total Subnet Bits (borrowed)</td><td>23 − 16 = <strong>7 bits</strong></td></tr>
+    <tr><td>Block size (3rd octet)</td><td>256 − 254 = 2 → multiples: 0,2,4,...,<strong>24</strong>,26...</td></tr>
+    <tr><td>Network Address</td><td class="mono">182.191.24.0</td></tr>
+    <tr><td>Broadcast Address</td><td class="mono">182.191.25.255</td></tr>
+    <tr><td>Total Number of Subnets</td><td>\(2^7=128\)</td></tr>
+    <tr><td>Usable IPs per Subnet</td><td>remaining host bits = 32−23=9 → \(2^9-2=510\)</td></tr>
+  </table>
+
+  <h3 id="lab2-3a">2.5 Part-3(A) — Enterprise Network Design</h3>
+  <p><strong>Requirement:</strong> from Class-C network <span class="mono">192.168.1.0/24</span>, we need 5 subnets, with 25 usable hosts in each.</p>
+  <div class="answer-card">
+    <div class="a">
+      <p><strong>Address Class:</strong> C</p>
+      <p><strong>Host and Network bits:</strong> Network = 24, Host = 8</p>
+      <p><strong>How many bits to borrow?</strong> Borrowing 2 bits gives \(2^2=4\) subnets — that is less than 5, so not enough. Borrowing 3 bits gives \(2^3=8\) subnets (≥5 ✓), and the remaining host bits = 8−3=5, giving usable hosts = \(2^5-2=30\) (≥25 ✓). So we must borrow <strong>3 bits</strong>.</p>
+      <p><strong>Total subnets created:</strong> \(2^3 = 8\)</p>
+      <p><strong>Usable hosts per subnet:</strong> \(2^5-2 = 30\)</p>
+      <p><strong>Total Network Bits:</strong> 24 + 3 = 27</p>
+      <p><strong>Subnet Mask:</strong> <span class="mono">255.255.255.224 (/27)</span></p>
+    </div>
+  </div>
+
+  <h3 id="lab2-3b">2.6 Part-3(B) — 186.111.0.0, Subnetted by 10 Bits</h3>
+  <div class="box box-gap">
+    <div class="box-title">📌 Gap / Assumption</div>
+    <p>The manual does not clearly say where subnet numbering (subnet #121) starts — from 0 or from 1. Below, the calculation uses <strong>0-indexing (Subnet #0 is the first subnet)</strong>, which is the common Cisco convention. If your teacher expects 1-indexing during the exam, the answer will shift by one position — it is a good idea to write this assumption in your answer sheet.</p>
+  </div>
+  <div class="answer-card">
+    <div class="a">
+      <p><strong>1. Subnet Mask:</strong> 186.111.0.0 is a Class B address (16 network bits). Borrowing 10 bits gives a new prefix = 16+10 = <strong>/26</strong> → Subnet Mask = <span class="mono">255.255.255.192</span></p>
+      <p><strong>2. Usable hosts per subnet:</strong> remaining host bits = 32−26 = 6 → \(2^6-2 = 62\)</p>
+      <p><strong>3. Which subnet does 186.111.169.213 fall into?</strong> With /26, out of the 16 host bits (octet 3+4), the first 10 bits are the subnet part and the last 6 bits are the host part. So every subnet's size = \(2^6=64\) addresses. Converting octet3.octet4 into one number: \(169\times256+213=43{,}477\). \(\lfloor 43{,}477 / 64 \rfloor = 679\) → this falls into <strong>Subnet #679</strong>.</p>
+      <p><strong>4. Network and Broadcast Address of this subnet:</strong> \(679\times64=43{,}456\) → Octet3 = \(\lfloor43{,}456/256\rfloor=169\), Octet4 = \(43{,}456-169\times256=192\). So <strong>Network Address = 186.111.169.192</strong>, <strong>Broadcast Address = 186.111.169.255</strong> (Host range: 186.111.169.193 – 186.111.169.254).</p>
+      <p><strong>5. Network, Broadcast, and Host Range for Subnet #121:</strong> Offset = \(121\times64=7{,}744\). Octet3 = \(\lfloor7{,}744/256\rfloor=30\), Octet4 = \(7{,}744-30\times256=64\). So:</p>
+      <ul>
+        <li><strong>Network Address:</strong> <span class="mono">186.111.30.64</span></li>
+        <li><strong>Broadcast Address:</strong> <span class="mono">186.111.30.127</span></li>
+        <li><strong>Host Range:</strong> <span class="mono">186.111.30.65</span> – <span class="mono">186.111.30.126</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="lab2-3c">2.7 Part-3(C) — 8 Questions about 160.50.145.189/21</h3>
+  <p>First, the base calculation: /21 means mask <span class="mono">255.255.248.0</span> (block size in the 3rd octet = 256−248 = 8). 145 ÷ 8 → subnet starts at 144. So the base network is: <span class="mono">160.50.144.0/21</span>, broadcast <span class="mono">160.50.151.255</span> (range 144–151).</p>
+
+  <div class="answer-card"><div class="q">1. Is 160.50.146.210/21 in the same network?</div><div class="a"><p><strong>Yes.</strong> Since the block size is 8, the network's range stretches across the 3rd octet from 144 to 151. 146 falls inside this 144–151 range — so both addresses belong to the same network, <span class="mono">160.50.144.0/21</span>.</p></div></div>
+
+  <div class="answer-card"><div class="q">2. Is 160.50.145.255 a valid host IP?</div><div class="a"><p><strong>Yes, it is valid.</strong> The actual broadcast address of this /21 network is <span class="mono">160.50.151.255</span> (the end of the 3rd-octet block), not <span class="mono">160.50.145.255</span>. Since 145 is not the last octet of the block (151), .255 here is just a normal host address — not a broadcast address.</p></div></div>
+
+  <div class="answer-card"><div class="q">3. 172.18.142.179 255.255.254.0 (/23) — what is the first valid host?</div><div class="a"><p>For /23 → 3rd-octet block size = 256−254=2. 142 itself is an even number (a multiple of 2), so the network = <span class="mono">172.18.142.0</span>, broadcast = <span class="mono">172.18.143.255</span>. First valid host = <strong><span class="mono">172.18.142.1</span></strong></p></div></div>
+
+  <div class="answer-card"><div class="q">4. 192.168.11.198 255.255.255.240 (/28) — which subnet does it fall in?</div><div class="a"><p>Block size = 256−240=16. 198÷16=12.375 → the block starts at 192. Subnet = <strong><span class="mono">192.168.11.192/28</span></strong> (broadcast 192.168.11.207, host range 193–206).</p></div></div>
+
+  <div class="answer-card"><div class="q">5. 192.168.98.176 255.255.255.240 (/28) — what is the last valid host?</div><div class="a"><p>176 itself is a multiple of 16, so network = 192.168.98.176, broadcast = 192.168.98.191. Last valid host = <strong><span class="mono">192.168.98.190</span></strong></p></div></div>
+
+  <div class="answer-card"><div class="q">6. 172.25.13.112 255.255.255.240 (/28) — what is the last valid host?</div><div class="a"><p>112 itself is a multiple of 16, network = 172.25.13.112, broadcast = 172.25.13.127. Last valid host = <strong><span class="mono">172.25.13.126</span></strong></p></div></div>
+
+  <div class="answer-card"><div class="q">7. From network 10.0.0.0 255.255.240.0 (/20), how many subnets and how many hosts per subnet can we get?</div><div class="a"><p>10.0.0.0 is a Class A address (default /8). Borrowed bits = 20−8=12 → number of subnets = \(2^{12}=4{,}096\). Remaining host bits = 32−20=12 → usable hosts = \(2^{12}-2=4{,}094\)</p></div></div>
+
+  <div class="answer-card"><div class="q">8. 192.168.207.190/28 — what is the first valid host?</div><div class="a"><p>Block size (/28) = 16. 190÷16=11.875 → the block starts at 176. Network = 192.168.207.176, broadcast = 192.168.207.191. First valid host = <strong><span class="mono">192.168.207.177</span></strong></p></div></div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 3 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab3">Lab 3: Intro to Packet Tracer &amp; Building a Single-Segment Network</h2>
+  <p><strong>Objective:</strong> Get familiar with Packet Tracer (PT) and build a simple network using a Hub/Switch.</p>
+
+  <h3 id="lab3-symbol">3.1 Device Symbols</h3>
+  <table>
+    <tr><th>Category</th><th>Devices</th></tr>
+    <tr><td>End Devices</td><td>Server, PC, Laptop</td></tr>
+    <tr><td>Intermediate Devices</td><td>Router, Switch, Hub</td></tr>
+    <tr><td>Media</td><td>Straight-through Ethernet Cable, Crossover Ethernet Cable, Serial Communication Cable</td></tr>
+  </table>
+
+  <h3 id="lab3-cable">3.2 Straight-through vs Crossover Cable</h3>
+  <p>Devices are split into two "Categories":</p>
+  <ul>
+    <li><strong>Category 1 (Layer 2 or below):</strong> Hub, Switch</li>
+    <li><strong>Category 2 (Layer 3 or above):</strong> PC / Laptop / Server, Router</li>
+  </ul>
+  <table>
+    <tr><th>Cable</th><th>When used</th><th>Examples</th></tr>
+    <tr><td><strong>Straight-through</strong></td><td>To connect devices of <strong>different categories</strong></td><td>PC ↔ Switch/Hub's normal port; Router's LAN port ↔ Switch/Hub's uplink port</td></tr>
+    <tr><td><strong>Crossover</strong></td><td>To connect devices of the <strong>same category</strong></td><td>PC ↔ PC (directly); Router's LAN port ↔ Switch/Hub's normal port; Switch/Hub ↔ Switch/Hub (normal port)</td></tr>
+  </table>
+  <div class="box box-tip">
+    <div class="box-title">💡 Easy rule to remember</div>
+    <p>"<strong>Same category = Crossover, Different category = Straight</strong>" — if two devices are the same category, you need a Crossover cable; if they are different categories, you need Straight-through.</p>
+  </div>
+
+  <h3 id="lab3-topo">3.3 Single-Segment Network — Hub and Switch Topology</h3>
+  <div class="diagram-wrap">
+    <div class="bus-devices">
+      <div class="device pc"><span class="lbl">PC-1</span><span class="ip">192.168.1.10/24</span></div>
+      <div class="device pc"><span class="lbl">PC-2</span><span class="ip">192.168.1.11/24</span></div>
+      <div class="device pc"><span class="lbl">PC-3</span><span class="ip">192.168.1.12/24</span></div>
+    </div>
+    <div class="bus-line"></div>
+    <div class="bus-hub-label"><span class="device hub"><span class="lbl">HUB</span></span></div>
+    <div class="diagram-caption">LAN-1: 192.168.1.0/24 — using a Hub (shared-bus / broadcast behaviour)</div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="fan">
+      <div class="device switch"><span class="lbl">SWITCH</span></div>
+      <div class="fan-branches">
+        <div class="fan-branch"><div class="device pc"><span class="lbl">PC-4</span><span class="ip">192.168.2.10/24</span></div></div>
+        <div class="fan-branch"><div class="device pc"><span class="lbl">PC-5</span><span class="ip">192.168.2.11/24</span></div></div>
+        <div class="fan-branch"><div class="device pc"><span class="lbl">PC-6</span><span class="ip">192.168.2.12/24</span></div></div>
+      </div>
+    </div>
+    <div class="diagram-caption">LAN-2: 192.168.2.0/24 — using a Switch (per-port selective forwarding)</div>
+  </div>
+
+  <p>Both networks need to be tested: ping PC-2 from PC-1, and ping PC-2 from PC-3 (for the Hub); and ping PC-5 from PC-4, ping PC-6 from PC-5 (for the Switch). Running this in <strong>Simulation Mode</strong> shows — with a Hub, the packet goes to every port; with a Switch, it goes only to the destination port (once it has learned the MAC address table).</p>
+
+  <h3 id="lab3-compare">3.4 Hub vs Switch — "Which is Better for Enterprise?" (Important Question)</h3>
+  <div class="answer-card">
+    <div class="q">Question: For an enterprise solution, which type of network is better — Hub-based or Switch-based? Explain.</div>
+    <div class="a">
+      <p><strong>Answer: A Switch-based network is better —</strong> because:</p>
+      <ul>
+        <li>A Switch sends data only to the destination port (unicast forwarding); it does not broadcast to every port like a Hub — so bandwidth is not wasted.</li>
+        <li>On a Switch, each port is its own collision domain, so there are fewer collisions; on a Hub, all ports share the same collision domain, so there are more collisions.</li>
+        <li>A Switch supports full-duplex communication (sending and receiving at the same time); a Hub is usually half-duplex.</li>
+        <li>In a large network, a Switch gives better performance and scalability.</li>
+        <li>Sniffing/eavesdropping traffic is comparatively harder on a Switch (since data does not go to every port), so security is better.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 4 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab4">Lab 4: Basic Router Configuration</h2>
+  <p><strong>Objective:</strong> Learn the basic components of a router, configure router interfaces, and connect hosts on different networks using a Router in Packet Tracer.</p>
+
+  <h3 id="lab4-modes">4.1 Cisco IOS Command Modes (the most important table)</h3>
+  <table>
+    <tr><th>IOS Mode</th><th>Command Prompt</th><th>Purpose</th></tr>
+    <tr><td><strong>User EXEC mode</strong></td><td class="mono">Router&gt;</td><td>A limited command set (like ping, telnet). System parameters cannot be changed here.</td></tr>
+    <tr><td><strong>Privileged EXEC mode</strong></td><td class="mono">Router#</td><td>Manage configuration files, examine the router's state, and control access with a password. You reach here from User EXEC using the <span class="mono">enable</span> command.</td></tr>
+    <tr><td><strong>Global Configuration Mode</strong></td><td class="mono">Router(config)#</td><td>Change parameters for the whole system (like hostname). You reach here using the <span class="mono">configure terminal</span> command.</td></tr>
+    <tr><td><strong>Interface Mode / Other Config Mode</strong></td><td class="mono">Router(config-if)# / Router(config-router)#</td><td>Change the configuration of one specific interface (Interface mode), or of one specific routing protocol (Router config mode).</td></tr>
+  </table>
+  <div class="formula" style="text-align:left">
+    <span class="mono" style="color:var(--muted)">Navigation:</span><br>
+    <span class="mono">Router&gt;</span> → <span class="mono">enable</span> → <span class="mono">Router#</span> → <span class="mono">configure terminal</span> → <span class="mono">Router(config)#</span> → <span class="mono">interface fa0/0</span> → <span class="mono">Router(config-if)#</span>
+  </div>
+  <p><strong>TAB</strong> and <strong>"?"</strong> are used very often — a detailed explanation is given below in the Part-4 Q&amp;A.</p>
+
+  <h3 id="lab4-pt">4.2 Accessing a Router Using PT Terminal</h3>
+  <ol>
+    <li>Pick a PC and a Router from the Network Component Box.</li>
+    <li>Connect the console (rollover) cable from the Router's console port to the PC's RS-232 port.</li>
+    <li>On the PC, open <span class="mono">Desktop Tab → Terminal</span>.</li>
+    <li>Click <strong>OK</strong>.</li>
+    <li>Press Enter a few times — the router's response will appear on screen.</li>
+  </ol>
+  <p style="font-size:.88rem;color:var(--muted)">Note: this same process also applies to a Switch.</p>
+
+  <h3 id="lab4-topo">4.3 Network Topology</h3>
+  <div class="diagram-wrap">
+    <div class="topo-row">
+      <div class="fan">
+        <div class="device hub"><span class="lbl">HUB (Fa0/1)</span></div>
+        <div class="fan-branches">
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-1</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-2</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-3</span></div></div>
+        </div>
+      </div>
+      <div class="connector"><span class="conn-label">Gig0/0<br>192.168.1.1</span><div class="conn-line"></div></div>
+      <div class="device router" style="align-self:center;"><span class="lbl">R1</span></div>
+      <div class="connector"><span class="conn-label">Gig0/1</span><div class="conn-line"></div></div>
+      <div class="fan">
+        <div class="device switch"><span class="lbl">SWITCH (Gig0/1)</span></div>
+        <div class="fan-branches">
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-4</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-5</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">PC-6</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="topo-row" style="margin-top:2.4rem;">
+      <div class="device router"><span class="lbl">R1</span></div>
+      <div class="connector"><span class="conn-label">Se0/0/0<br>192.168.100.1</span><div class="conn-line"></div></div>
+      <div class="connector"><span class="conn-label">192.168.100.0/30</span><div class="conn-line"></div></div>
+      <div class="connector"><span class="conn-label">Se0/0/0<br>192.168.100.2*</span><div class="conn-line"></div></div>
+      <div class="device router"><span class="lbl">R2</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--amber)"></i>Hub — LAN-1: 192.168.1.0/24</span>
+      <span><i style="background:var(--teal)"></i>Switch — LAN-2: 192.168.2.0/24</span>
+      <span><i style="background:var(--gold)"></i>Router — R1 ↔ R2 link: 192.168.100.0/30</span>
+    </div>
+  </div>
+  <div class="box box-gap">
+    <div class="box-title">📌 Gap / Assumption</div>
+    <p>The manual does not directly give the exact IP for R2's serial interface (it only says "Note: Now you configure the R2 Serial interface"). Since R1's side used the first usable IP of the <span class="mono">/30</span> network (<span class="mono">192.168.100.1</span>), logically R2's side would use the second and last usable IP, <span class="mono">192.168.100.2</span> (marked with * in the diagram above).</p>
+  </div>
+
+  <h3 id="lab4-config">4.4 Configuration, Step by Step</h3>
+
+  <h4>Part-3(A): Console Session and Global Configuration Mode</h4>
+  <pre><span class="cmd">Router&gt;
+Router&gt;enable
+Router#
+Router# configure terminal
+Router(config)#</span></pre>
+  <p>Here, we move from <span class="mono">Router&gt;</span> to Privileged mode (<span class="mono">Router#</span>) using <span class="mono">enable</span>, then to Global Config mode (<span class="mono">Router(config)#</span>) using <span class="mono">configure terminal</span> — this is the first step of configuring a router, and you must always follow this order.</p>
+
+  <h4>Part-3(B): Changing the Router's Hostname</h4>
+  <pre><span class="cmd">Router(config)#
+Router(config)# hostname R1
+R1(config)#</span></pre>
+  <p>The <span class="mono">hostname</span> command changes the name of the Router — important for easily identifying each router when working with more than one. The prompt itself changes too (<span class="mono">R1(config)#</span>).</p>
+
+  <h4>Part-3(C): Assigning an IP to R1's Gig0/0 Interface</h4>
+  <pre><span class="cmd">R1(config)# interface Gigabitethernet 0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit</span></pre>
+  <p>For LAN-1 (192.168.100.0/24)'s default gateway, usually either the first or last usable IP of the network is used — here the first one (<span class="mono">192.168.1.1</span>) is used.</p>
+
+  <h4>Part-3(D): Configuring the R1-R2 Link (Serial Interface)</h4>
+  <pre><span class="cmd">R1(config)# interface Se0/0/0
+R1(config-if)# ip address 192.168.100.1 255.255.255.252
+R1(config-if)# no shutdown
+R1(config-if)# exit</span></pre>
+  <p>The subnet mask of this link is <span class="mono">255.255.255.252</span>, meaning <span class="mono">/30</span> — because a point-to-point link has only 2 devices (a Router on each side), so only 2 usable host IPs are enough (\(2^2-2=2\)).</p>
+
+  <h4>Part-3(E): Assigning IP on the End Device</h4>
+  <pre><span class="cmd">PC-1 → Desktop → IP Configuration
+IP Address: 192.168.1.10
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.1.1</span></pre>
+  <p>The Default Gateway must always be the IP address of the matching Router interface (here, R1's Gig0/0 = 192.168.1.1).</p>
+
+  <h4>Part-3(F): Checking Connectivity</h4>
+  <p>The <span class="mono">ping</span> command is used to check connectivity with the Router. If the reply is not successful, you need to troubleshoot the cabling, IP address, and <span class="mono">no shutdown</span> command.</p>
+
+  <h4>Part-3(G): Checking and Saving the Running Config to NVRAM</h4>
+  <pre><span class="cmd">R1#show startup-config
+R1#show running-config
+R1# copy running-config startup-config
+Destination filename [startup-config]? &lt;ENTER&gt;
+Building configuration...
+[OK]</span></pre>
+  <p>This step is very important — it is explained in detail below in the Part-4 Q&amp;A.</p>
+
+  <h3 id="lab4-qa">4.5 Part-4: Questions &amp; Answers (can come directly in the exam — all 6 fully solved)</h3>
+
+  <div class="answer-card">
+    <div class="q">1. What are the four basic (primitive) modes of Router IOS, and what is each one for?</div>
+    <div class="a">
+      <ul>
+        <li><strong>User EXEC mode</strong> (<span class="mono">Router&gt;</span>): only a limited set of commands (like ping, telnet) can be used; system parameters cannot be changed — just basic monitoring.</li>
+        <li><strong>Privileged EXEC mode</strong> (<span class="mono">Router#</span>): used to manage configuration files, check the router's state, and control access with a password.</li>
+        <li><strong>Global Configuration Mode</strong> (<span class="mono">Router(config)#</span>): used to change a parameter of the whole system (like hostname).</li>
+        <li><strong>Interface Mode / Other Configuration Mode</strong> (<span class="mono">Router(config-if)#</span> or <span class="mono">Router(config-router)#</span>): used to change the configuration of one specific interface (like an IP address) or one specific routing protocol.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">2. Why are "TAB" and "?" used during router configuration?</div>
+    <div class="a">
+      <p><strong>TAB:</strong> Used to <em>auto-complete</em> a command — type the first few letters of a command and press TAB, and IOS completes the rest by itself, reducing typing mistakes and saving time.</p>
+      <p><strong>"?":</strong> Works as context-sensitive help — it shows a list of which commands are valid in the current mode, so even a new user who does not remember the exact syntax or option can easily find it.</p>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">3. What is the main difference between the "startup configuration" file and the "running configuration" file?</div>
+    <div class="a">
+      <p><strong>Running-config:</strong> Lives in the Router's <strong>RAM</strong> — this is whatever configuration is actively working on the router right now. Since RAM is volatile, this is lost if the router is powered off or restarted.</p>
+      <p><strong>Startup-config:</strong> Saved in the Router's <strong>NVRAM</strong> (non-volatile memory). When the Router boots/restarts, this file is loaded and starts working as the running-config. Since NVRAM is non-volatile, this file survives even after power is off.</p>
+      <p>So, to keep any change made to running-config permanent, you must run <span class="mono">copy running-config startup-config</span> to save it to NVRAM — otherwise the changes will be lost on reboot.</p>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">4. What does the output of the "show run" command show?</div>
+    <div class="a">
+      <p><span class="mono">show run</span> (full form: <span class="mono">show running-config</span>) shows the full text of the <strong>current active (running) configuration</strong> stored in the router's RAM — like the hostname, IP address configuration of every interface, routing protocol setup, access-lists, passwords, etc. — exactly as the router is currently configured.</p>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">5. Why and in which mode is the "copy run start" command used?</div>
+    <div class="a">
+      <p>Full command: <span class="mono">copy running-config startup-config</span>. <strong>Why:</strong> to save the temporary/active running-config in RAM as the permanent startup-config in NVRAM — so that the configuration is not lost even if the router is powered off or rebooted.</p>
+      <p><strong>Which mode:</strong> it is used in <strong>Privileged EXEC mode</strong> (<span class="mono">Router#</span>) — you must <span class="mono">exit</span> Global Configuration mode back to Privileged mode before running this command.</p>
+    </div>
+  </div>
+
+  <div class="answer-card">
+    <div class="q">6. Why is the "no shutdown" command used?</div>
+    <div class="a">
+      <p>By default (for safety reasons), all of a Router's interfaces stay in an <strong>administratively shutdown (down)</strong> state. Even after configuring an IP address, the interface will not become active without the <span class="mono">no shutdown</span> command — no traffic can be sent or received.</p>
+      <p>Once you give the <span class="mono">no shutdown</span> command, the interface becomes administratively up and operational — only then can real data actually be transmitted through that interface.</p>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 5 -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab5">Lab 5: Internetworking using Routers/Routing Protocols (Static, Default, RIP)</h2>
+  <p><strong>Objective:</strong> Learn how to connect and configure more than one Router; use static and default routes; use a dynamic routing protocol (RIP); build and configure an internetwork in Packet Tracer.</p>
+
+  <h3 id="lab5-bg">5.1 Static and Default Route — Theory</h3>
+  <table>
+    <tr><th>Term</th><th>Explanation</th></tr>
+    <tr><td><strong>Static Route</strong></td><td>A route entered <strong>manually</strong> by the network admin — used to create a reliable and safe route. It is used for one specific destination network.</td></tr>
+    <tr><td><strong>Directly Attached Static Route</strong></td><td>Depends on its own <strong>exit interface</strong> to send the packet (not a next-hop IP).</td></tr>
+    <tr><td><strong>Recursive Static Route</strong></td><td>Uses the <strong>IP address</strong> of the next-hop router to send the packet.</td></tr>
+    <tr><td><strong>Default Route</strong> (Gateway of Last Resort)</td><td>The route used when there is no other known route to a destination network. Used for an unknown destination.</td></tr>
+  </table>
+  <div class="box box-tip">
+    <div class="box-title">💡 Main difference in one line</div>
+    <p>Static route = telling the router the path for a <strong>specific</strong> network. Default route = telling the router one "last resort" path to use for <strong>all unknown</strong> networks.</p>
+  </div>
+
+  <h3 id="lab5-topo">5.2 Topology and Counting Networks</h3>
+  <div class="diagram-wrap">
+    <div class="topo-row">
+      <div class="fan">
+        <div class="device router"><span class="lbl">R1</span></div>
+        <div class="fan-branches">
+          <div class="fan-branch"><div class="device pc"><span class="lbl">LAN-1</span><span class="ip">192.168.100.0/24 (PC-1,PC-2)</span></div></div>
+          <div class="fan-branch"><div class="device pc"><span class="lbl">LAN-2</span><span class="ip">192.168.200.0/24 (PC-1,Server)</span></div></div>
+        </div>
+      </div>
+      <div class="connector"><span class="conn-label">WAN-1<br>172.16.100.128/30</span><div class="conn-line"></div></div>
+      <div class="device router" style="align-self:center;"><span class="lbl">R2</span></div>
+      <div class="connector"><span class="conn-label">LAN-4</span><div class="conn-line"></div></div>
+      <div class="device pc"><span class="lbl">Server</span><span class="ip">201.169.100.0/24</span></div>
+    </div>
+    <div class="topo-row" style="margin-top:2.4rem;">
+      <div class="device router"><span class="lbl">R2</span></div>
+      <div class="connector"><span class="conn-label">WAN-2<br>172.16.101.192/30</span><div class="conn-line"></div></div>
+      <div class="device router"><span class="lbl">R3</span></div>
+      <div class="connector"><span class="conn-label">LAN-3</span><div class="conn-line"></div></div>
+      <div class="device pc"><span class="lbl">PC-1, PC-2</span><span class="ip">10.10.8.0/24</span></div>
+    </div>
+    <div class="diagram-caption">R1 ↔ R2 (WAN-1) ↔ R3 (WAN-2) — LAN-4 (the server) is directly connected to R2.</div>
+  </div>
+  <div class="answer-card">
+    <div class="q">How many networks are there in total in this topology?</div>
+    <div class="a"><p><strong>6 networks in total:</strong> LAN-1 (192.168.100.0/24), LAN-2 (192.168.200.0/24), WAN-1 (172.16.100.128/30), LAN-4 (201.169.100.0/24), WAN-2 (172.16.101.192/30), LAN-3 (10.10.8.0/24).</p></div>
+  </div>
+  <div class="box box-gap">
+    <div class="box-title">📌 Gap / Assumption</div>
+    <p>In the manual's picture, the router on the right is also mistakenly labelled "R2" — but the configuration commands below (Part-2(D)) clearly show three separate routers: <span class="mono">R1</span>, <span class="mono">R2</span>, and <span class="mono">R3</span>. So in this guide, the router on the right is treated as <strong>R3</strong> (matching the commands, since the commands are the real source, not the picture's label).</p>
+  </div>
+
+  <h3 id="lab5-unknown">5.3 Part-2(B): Unknown Network Table (R1 / R2 / R3)</h3>
+  <p>Any network that is not directly connected is an "unknown network" for that router — it needs a static/default route. On WAN-1, R1's side IP is <span class="mono">172.16.100.129</span> and R2's side is <span class="mono">172.16.100.130</span>; on WAN-2, R2's side is <span class="mono">172.16.101.193</span> and R3's side is <span class="mono">172.16.101.194</span> (these values are taken from the commands in Part-2(D)).</p>
+  <table>
+    <tr><th>Router</th><th>Unknown Network</th><th>Next-Hop IP</th></tr>
+    <tr><td rowspan="3"><strong>R1</strong></td><td class="mono">201.169.100.0/24 (LAN-4)</td><td class="mono">172.16.100.130</td></tr>
+    <tr><td class="mono">10.10.8.0/24 (LAN-3)</td><td class="mono">172.16.100.130</td></tr>
+    <tr><td class="mono">172.16.101.192/30 (WAN-2)</td><td class="mono">172.16.100.130</td></tr>
+    <tr><td rowspan="3"><strong>R2</strong></td><td class="mono">192.168.100.0/24 (LAN-1)</td><td class="mono">172.16.100.129</td></tr>
+    <tr><td class="mono">192.168.200.0/24 (LAN-2)</td><td class="mono">172.16.100.129</td></tr>
+    <tr><td class="mono">10.10.8.0/24 (LAN-3)</td><td class="mono">172.16.101.194</td></tr>
+    <tr><td><strong>R3</strong></td><td>All remaining networks (LAN-1, LAN-2, LAN-4, WAN-1)</td><td class="mono">172.16.101.193 (via the Default Route — R3 has no separate static routes, it only uses one default route)</td></tr>
+  </table>
+
+  <h3 id="lab5-config">5.4 Static and Default Route Configuration</h3>
+  <div class="formula" style="text-align:left">
+    <span class="mono" style="color:var(--muted)">Static Route Syntax:</span><br>
+    <span class="mono">Router(config)# ip route [Dest_Net_Address] [Net_Mask] [Next_Hop_IP_Address]</span><br><br>
+    <span class="mono" style="color:var(--muted)">Default Route Syntax:</span><br>
+    <span class="mono">Router(config)# ip route 0.0.0.0 0.0.0.0 [Next_Hop_IP_Address]</span>
+  </div>
+  <pre><span class="cmd">R1(config)#ip route 201.169.100.0 255.255.255.0 172.16.100.130
+R1(config)#ip route 172.16.101.192 255.255.255.252 172.16.100.130
+R1(config)#ip route 10.10.8.0 255.255.255.0 172.16.100.130
+R2(config)#ip route 10.10.8.0 255.255.255.0 172.16.101.194
+R2(config)#ip route 192.168.100.0 255.255.255.0 172.16.100.129
+R2(config)#ip route 192.168.200.0 255.255.255.0 172.16.100.129
+R3(config)#ip route 0.0.0.0 0.0.0.0 172.16.101.193</span></pre>
+  <p>To check this, run <span class="mono">show ip route</span>. In the routing table, an entry starting with <strong>"S"</strong> means a static route, and <strong>"S*"</strong> means a default static route (gateway of last resort). Finally, use <span class="mono">copy running-config startup-config</span> (or <span class="mono">copy run start</span>) to save it to NVRAM.</p>
+
+  <h3 id="lab5-rip">5.5 RIP (Routing Information Protocol) — Dynamic Routing</h3>
+  <p>RIP is an old but still-used <strong>Interior Gateway Protocol</strong>, made for small, homogeneous networks. It is a classic <strong>distance-vector</strong> routing protocol. To turn on RIP, every directly connected network must be "advertised".</p>
+  <p><strong>Directly Connected Networks:</strong> R1 → 192.168.100.0/24, 192.168.200.0/24, 172.16.100.128/30. R2 → 201.169.100.0/24, 172.16.100.128/30, 172.16.101.192/30. R3 → 10.10.8.0/24, 172.16.101.192/30.</p>
+  <pre><span class="cmd">R1(config)# router rip
+R1(config-router)# network 192.168.100.0
+R1(config-router)# network 192.168.200.0
+R1(config-router)# network 172.16.100.128
+R1(config-router)# exit</span></pre>
+  <p><strong>RIP version 2 (for classless networks):</strong></p>
+  <pre><span class="cmd">R1(config)# router rip
+R1(config-router)# rip version 2
+R1(config-router)# exit</span></pre>
+  <p>When checking, an entry starting with <strong>"R"</strong> in the routing table means that route was learned through RIP. If RIP is not configured properly on both sides, updates will not be exchanged, and ping will not work ("No updates, no ping"). Finally, save it with <span class="mono">copy run start</span>.</p>
+
+  <h3 id="lab5-qa">5.6 Possible Questions &amp; Answers</h3>
+  <div class="answer-card">
+    <div class="q">Q1. What is the difference between a Static route and a Default route?</div>
+    <div class="a"><p>A Static route is set manually for one <strong>specific</strong> destination network. A Default route (gateway of last resort) is used when the routing table has <strong>no known route</strong> for the destination network — it acts as a catch-all route for all "unknown" traffic.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q2. What is the difference between a Directly attached static route and a Recursive static route?</div>
+    <div class="a"><p>A Directly attached static route depends on the router's own <strong>exit interface</strong> to send the packet. A Recursive static route uses the <strong>IP address of the next-hop router</strong> (all the static routes used in this lab are recursive, since a next-hop IP was given in each one).</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q3. What do the "S" and "S*" signs mean in the routing table?</div>
+    <div class="a"><p><span class="mono">S</span> means that route was configured as a <strong>static route</strong>. <span class="mono">S*</span> means it is a <strong>default static route</strong> (gateway of last resort).</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q4. What is RIP, and what type of routing protocol is it?</div>
+    <div class="a"><p>RIP (Routing Information Protocol) is a <strong>distance-vector</strong> type dynamic (interior gateway) routing protocol, made for use in small, homogeneous networks.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q5. Why is the "network" command needed when configuring RIP?</div>
+    <div class="a"><p>You must tell RIP which <strong>directly connected networks</strong> it should advertise, and on which interfaces the RIP process should run — this is exactly what the <span class="mono">network &lt;address&gt;</span> command does.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q6. Why is "rip version 2" configured instead of RIP version 1?</div>
+    <div class="a"><p>RIP version 2 is needed to correctly advertise classless network addresses (including VLSM/subnet mask information) — RIP version 1 cannot send this information.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q7. What does the "R" sign mean in the routing table?</div>
+    <div class="a"><p>It means that route was not manually configured by the router itself — instead, it was learned <strong>dynamically through the RIP protocol</strong>, by receiving an update from a neighboring router.</p></div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 6 PART 1 - DHCP -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab6a">Lab 6 (Part-1): Dynamic Host Configuration Protocol (DHCP)</h2>
+  <p><strong>Objective:</strong> Learn why and how DHCP is used, and build an internetwork with DHCP configured in Packet Tracer.</p>
+
+  <h3 id="lab6a-bg">6a.1 DHCP Theory and the DORA Process</h3>
+  <p>DHCP (Dynamic Host Control Protocol) helps automatically assign reusable IP addresses to clients. The DHCP Server feature manages and assigns IP addresses from a specific address pool inside the router.</p>
+  <table>
+    <tr><th>Step</th><th>Message</th><th>Direction</th><th>Explanation</th></tr>
+    <tr><td>1</td><td class="mono">DHCPDISCOVER</td><td>Broadcast (Client → everyone)</td><td>The client (Host A) sends a broadcast message to find a DHCP server.</td></tr>
+    <tr><td>2</td><td class="mono">DHCPOFFER</td><td>Unicast (Server → Client)</td><td>The DHCP server offers configuration parameters (IP address, MAC address, domain name, lease time).</td></tr>
+    <tr><td>3</td><td class="mono">DHCPREQUEST</td><td>Client → Server</td><td>The client sends a request asking for the offered IP.</td></tr>
+    <tr><td>4</td><td class="mono">DHCPACK</td><td>Server → Client</td><td>The server assigns the IP to the client and sends an acknowledgement.</td></tr>
+  </table>
+  <div class="box box-tip">
+    <div class="box-title">💡 Easy way to remember</div>
+    <p>These four steps are shortened to <strong>DORA</strong> (Discover → Offer → Request → Acknowledge). DISCOVER and REQUEST are sent by the client; OFFER and ACK are sent by the server.</p>
+  </div>
+
+  <h4>Benefits of Using DHCP</h4>
+  <ul>
+    <li><strong>Reduced Internet access costs:</strong> Using automatic IP assignment reduces cost — because static IPs are much more expensive than automatically allocated IPs.</li>
+    <li><strong>Reduced client configuration tasks and costs:</strong> DHCP is easy to set up, which lowers the operational overhead of configuring devices, and makes deployment easy even for non-technical users.</li>
+    <li><strong>Centralized management:</strong> The DHCP server manages configuration for several subnets, so when a parameter needs to change, the admin only has to update one central server.</li>
+  </ul>
+
+  <h3 id="lab6a-config">6a.2 DHCP Server Configuration</h3>
+  <div class="diagram-wrap">
+    <div class="topo-row">
+      <div class="fan">
+        <div class="device router"><span class="lbl">R2</span></div>
+        <div class="fan-branches">
+          <div class="fan-branch"><div class="device pc"><span class="lbl">LAN-1 (Switch)</span><span class="ip">192.168.1.0/24 — PC1,PC2,Server</span></div></div>
+        </div>
+      </div>
+      <div class="connector"><span class="conn-label">R1↔R2</span><div class="conn-line"></div></div>
+      <div class="device router" style="align-self:center;"><span class="lbl">R1</span></div>
+      <div class="connector"><span class="conn-label">R1↔R3</span><div class="conn-line"></div></div>
+      <div class="fan">
+        <div class="device router"><span class="lbl">R3</span></div>
+        <div class="fan-branches">
+          <div class="fan-branch"><div class="device pc"><span class="lbl">LAN-2 (Switch)</span><span class="ip">192.168.2.0/24 — PC1,PC2,Server</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4>Part-2(A): Creating a DHCP IP Pool</h4>
+  <p>A common practice for naming a DHCP pool is — first the Router's name, then the interface name (example: for the LAN-1 network, the pool name is <span class="mono">R2G0/0</span>).</p>
+  <pre><span class="cmd">R2(config)# ip dhcp pool R2G0/0
+R2(config-dhcp)# network 192.168.1.0 255.255.255.0
+R2(config-dhcp)# default-router 192.168.1.1
+R2(config-dhcp)# dns-server 8.8.8.8
+R2(config-dhcp)#exit</span></pre>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td class="mono">ip dhcp pool &lt;name&gt;</td><td>Creates a new DHCP address pool.</td></tr>
+    <tr><td class="mono">network &lt;subnet&gt; &lt;mask&gt;</td><td>Decides which subnet the IP addresses will be assigned from — the pool automatically links itself to that interface.</td></tr>
+    <tr><td class="mono">default-router &lt;ip&gt;</td><td>Sets the default gateway for clients (sent along with the IP address).</td></tr>
+    <tr><td class="mono">dns-server &lt;ip&gt;</td><td>Sets the DNS server IP for clients.</td></tr>
+  </table>
+
+  <h4>Part-2(B): Excluding Statically Assigned Addresses</h4>
+  <p>The DHCP server assumes that <strong>every</strong> IP address in the pool is available for clients. But IPs that are already statically reserved for things like a router interface, switch management IP, servers, or printers must be excluded — otherwise a duplicate IP might get assigned, causing a conflict.</p>
+  <pre><span class="cmd">R2(config)#ip dhcp excluded-address 192.168.1.1 192.168.1.10</span></pre>
+  <p>This command excludes the IPs from <span class="mono">192.168.1.1</span> to <span class="mono">192.168.1.10</span> from being assigned to DHCP clients (reserved for the router interface and other fixed devices).</p>
+
+  <h4>Part-2(C) &amp; Part-3: Testing and Configuring the Other Network</h4>
+  <p>PC-1 and PC-2 are set to the DHCP option to get a dynamic IP; the server is given a static IP (<span class="mono">192.168.1.5</span>), because any PC in the LAN needs to be able to reach the server, so the server's IP must always stay <strong>fixed</strong>. Then, ping the router port and the server host from a PC to check the setup. The same steps must be repeated for the LAN-2 network (on R3).</p>
+
+  <h3 id="lab6a-qa">6a.3 Possible Questions &amp; Answers</h3>
+  <div class="answer-card">
+    <div class="q">Q1. What is DHCP and why is it used?</div>
+    <div class="a"><p>DHCP (Dynamic Host Configuration Protocol) is the protocol used to automatically assign reusable IP addresses (and other configuration parameters) to client devices — it is used to avoid the trouble of manually setting an IP on every single device.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q2. Explain the four steps of the DORA process.</div>
+    <div class="a"><p><strong>DISCOVER</strong> (the client broadcasts to find a server) → <strong>OFFER</strong> (the server unicasts an offer with IP/MAC/domain/lease) → <strong>REQUEST</strong> (the client sends a request for that IP) → <strong>ACK</strong> (the server assigns the IP and acknowledges it).</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q3. Name three benefits of using DHCP.</div>
+    <div class="a"><p>(1) Reduced Internet access costs — cheaper than static IPs. (2) Reduced client configuration tasks and costs — easy to configure, even non-technical users can use it. (3) Centralized management — one central server can manage several subnets.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q4. Why is the "ip dhcp excluded-address" command needed?</div>
+    <div class="a"><p>By default, the DHCP server assumes every IP address in the pool can be assigned. But devices like router interfaces, servers, and printers already have a reserved static IP — without this command, DHCP could mistakenly give that same IP to another client too, causing an IP conflict.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q5. Why was the LAN's server given a static IP instead of a DHCP address?</div>
+    <div class="a"><p>To be reliably reachable from any PC in the LAN, the server's IP address must always stay <strong>fixed</strong> — if it were given by DHCP, the IP could change, and clients would not be able to find the server anymore.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q6. What do the "default-router" and "dns-server" commands do in the DHCP pool configuration?</div>
+    <div class="a"><p><span class="mono">default-router</span> sets the default gateway for clients; <span class="mono">dns-server</span> sets the DNS server's IP for clients — both are sent to the client together with the assigned IP address.</p></div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- LAB 6 PART 2 - WIRESHARK -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="lab6b">Lab 6 (Part-2): Introduction to Wireshark (Packet Capture &amp; Traffic Analysis)</h2>
+  <p><strong>Objective:</strong> Learn about Wireshark; do Packet Capture and Traffic Analysis; examine HTTP and HTTPS traffic using Wireshark.</p>
+
+  <h3 id="lab6b-basics">6b.1 Intro to Wireshark and Packet Sniffing</h3>
+  <p>Wireshark is a free, open-source <strong>packet analyzer</strong> — used for network troubleshooting, protocol analysis/development, and education. It is cross-platform (works on Linux, macOS, BSD, Solaris, Windows), uses the Qt widget toolkit for its UI, and uses pcap to capture packets. It is released under the GNU General Public License.</p>
+  <div class="box box-tip">
+    <div class="box-title">💡 TShark</div>
+    <p><strong>TShark</strong> is a terminal-based (non-GUI) version of Wireshark. Since it has no GUI, it uses fewer resources, and it is a good option when only command-line access is available.</p>
+  </div>
+  <p>A <strong>Packet Sniffer</strong> is an application that can capture and analyze the network traffic passing through a system's NIC. To do this, a sniffer sets the NIC to <strong>promiscuous mode</strong> — meaning it reads all traffic, even traffic that is not meant for that machine.</p>
+  <div class="diagram-wrap">
+    <div class="topo-row">
+      <div class="device pc"><span class="lbl">Bob</span></div>
+      <div class="connector"><span class="conn-label">LAN</span><div class="conn-line"></div></div>
+      <div class="device router"><span class="lbl">Firewall</span></div>
+      <div class="connector"><span class="conn-label">Internet</span><div class="conn-line"></div></div>
+      <div class="device pc"><span class="lbl">Alice</span></div>
+    </div>
+    <div class="diagram-caption"><strong>Eve</strong> (the attacker) keeps her NIC in promiscuous mode and sniffs the traffic between Bob and Alice — Wireshark does this exact same job (legally, with permission).</div>
+  </div>
+
+  <h3 id="lab6b-panels">6b.2 Packet Analysis — The Three Panels and Filters</h3>
+  <p>The Wireshark GUI shows the protocol-stack breakdown of every packet, colours packets by protocol type, lets you filter/search traffic, and can pick out a TCP stream. A packet capture can be saved as a <strong>pcap</strong> file and analyzed later. It is used for network troubleshooting, investigating security issues, and understanding protocols — but it can also expose the content of <strong>plaintext</strong> (unencrypted) protocols, such as Telnet, FTP, SNMP, POP, and HTTP.</p>
+  <table>
+    <tr><th>Panel</th><th>What it shows</th></tr>
+    <tr><td><strong>Packet List Panel</strong></td><td>A list of the packets in the current capture — coloured by protocol type. Selecting one shows its details in the two panels below.</td></tr>
+    <tr><td><strong>Packet Details Panel</strong></td><td>The full detail of each layer of the selected packet — Frame, Ethernet, IP, TCP/UDP/ICMP, and application protocols like HTTP.</td></tr>
+    <tr><td><strong>Packet Bytes Panel</strong></td><td>The raw bytes of the packet, shown in Hex and ASCII encoding.</td></tr>
+  </table>
+  <p>To stop a capture, use <span class="mono">Capture → Stop</span>, <span class="mono">Ctrl+E</span>, or the Stop toolbar button. The file created this way is called a Packet Capture, or a <strong>"pcap"</strong> file — it can be saved and analyzed later.</p>
+  <p><strong>Filter examples used in the manual</strong> (applied after visiting www.facebook.com):</p>
+  <pre><span class="cmd">ip.addr == [your Src ip] and ip.addr == [your des. IP]
+tcp.port eq 80 and no dns
+tcp.port == 443 and no arp</span></pre>
+  <p>The first filter shows traffic between a specific source and destination IP; the second shows HTTP traffic (port 80) while excluding DNS packets; the third shows HTTPS traffic (port 443) while excluding ARP packets. After that, the <span class="mono">Statistics → Flow Graph</span> menu shows a visual, step-by-step sequence of the packets exchanged between two hosts.</p>
+
+  <h3 id="lab6b-http">6b.3 HTTP vs HTTPS Traffic Analysis</h3>
+  <table>
+    <tr><th></th><th>Explanation</th></tr>
+    <tr><td><strong>HTTP</strong></td><td>An application-layer protocol that presents data through a web browser. There is <strong>no safeguard</strong> for the data exchanged between two communicating devices — everything goes as plaintext.</td></tr>
+    <tr><td><strong>HTTPS</strong></td><td>Uses a mathematical algorithm to encrypt data, hiding its true meaning from anyone watching. This is done using certificates.</td></tr>
+  </table>
+  <div class="box box-trap">
+    <div class="box-title">⚠️ Exam Trap</div>
+    <p>Using HTTPS does NOT automatically mean a website is trustworthy! Threat actors often use HTTPS too, just to hide their activity. So whether it's HTTP or HTTPS, you should only exchange data with websites you trust.</p>
+  </div>
+  <h4>Examine HTTP Traffic</h4>
+  <p>After going to an unsecure website's login form, entering a username/password, and logging in, apply the <span class="mono">http</span> filter in Wireshark. Go through the different HTTP messages to find the <strong>POST</strong> message. Expanding <strong>"HTML Form URL Encoded: application/x-www-form-urlencoded"</strong> in the panel below shows the submitted username and password in plain, readable text.</p>
+  <div class="box box-trap">
+    <div class="box-title">⚠️ The most important point of this lab</div>
+    <p>A username/password submitted on an HTTP login form can be captured with Wireshark and <strong>read in plain text (with no encryption)</strong> — this shows exactly why HTTP is not safe, and why login forms need HTTPS.</p>
+  </div>
+  <h4>Examine HTTPS Traffic</h4>
+  <p>After logging in on Netacad.com and analyzing the traffic, fully expanding the <strong>"Secure Sockets Layer" / "Transport Layer Security"</strong> section in the Packet Details Panel shows — under the TLS Record Layer, only <span class="mono">Encrypted Application Data</span> is visible. The actual content (like a username/password) cannot be read at all, because it is encrypted.</p>
+
+  <h3 id="lab6b-qa">6b.4 Possible Questions &amp; Answers</h3>
+  <div class="answer-card">
+    <div class="q">Q1. What is Wireshark, and what is the difference with TShark?</div>
+    <div class="a"><p>Wireshark is a free, open-source, GUI-based packet analyzer. TShark is its terminal-based (non-GUI) version — it uses fewer resources, and works even with just command-line access.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q2. What do Packet Sniffer and Promiscuous mode mean?</div>
+    <div class="a"><p>A Packet sniffer is an application that captures and analyzes network traffic passing through a NIC. To do this, it sets the NIC to <strong>promiscuous mode</strong> — meaning it reads all traffic even if it is not meant for that machine (normally, a NIC only accepts traffic addressed to itself).</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q3. What are Wireshark's three panels, and what does each one show?</div>
+    <div class="a">
+      <ul>
+        <li><strong>Packet List Panel:</strong> a list of packets coloured by protocol.</li>
+        <li><strong>Packet Details Panel:</strong> the full detail of every layer (Frame, Ethernet, IP, TCP/UDP/ICMP, HTTP, etc.) of the selected packet.</li>
+        <li><strong>Packet Bytes Panel:</strong> the raw byte data in Hex and ASCII format.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q4. What is a pcap file?</div>
+    <div class="a"><p>After stopping a capture, the file that the captured packets are saved into is called a Packet Capture, or a <strong>pcap</strong> file — it can be opened in Wireshark again later for analysis.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q5. What is the main difference between HTTP and HTTPS?</div>
+    <div class="a"><p>HTTP gives no protection to the data being exchanged (plaintext). HTTPS uses a mathematical algorithm and certificates to encrypt the data, so that no one can easily understand the real meaning of the data.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q6. In an HTTP capture, where can you find the login form's username/password?</div>
+    <div class="a"><p>Inside the <strong>POST</strong> message, by expanding the <strong>"HTML Form URL Encoded: application/x-www-form-urlencoded"</strong> section — and the data is shown in plain, readable text there, because HTTP has no encryption.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q7. What can be seen in the data section of an HTTPS capture?</div>
+    <div class="a"><p>Under the "Secure Sockets Layer / Transport Layer Security" section, only <span class="mono">Encrypted Application Data</span> is visible — the actual content cannot be read, because it is encrypted.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q8. If a website uses HTTPS, should we always assume it is safe/trustworthy?</div>
+    <div class="a"><p><strong>No.</strong> HTTPS only encrypts the data — it does not check the intent of the website. Threat actors also often use HTTPS to hide their activity — so you should only exchange data with websites you actually trust.</p></div>
+  </div>
+  <div class="answer-card">
+    <div class="q">Q9. Which protocols send information in plaintext (and are therefore risky for sniffing)?</div>
+    <div class="a"><p>Telnet, FTP, SNMP, POP, and HTTP — these protocols send information without encryption, in plaintext, so it can be easily read with Wireshark.</p></div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- CHEAT SHEET -->
+  <!-- ================================================================ -->
+  <h2 class="lab-title" id="cheat">Quick Revision / Command Cheat Sheet (Lab 1–6 Part-2)</h2>
+  <table class="cheat-table">
+    <tr><th>Command</th><th>Use</th></tr>
+    <tr><td class="cmd">ipconfig / ipconfig /all</td><td>See a PC's IP configuration (Lab-1)</td></tr>
+    <tr><td class="cmd">ping &lt;IP&gt; / ping 127.0.0.1</td><td>Check connectivity / loopback (Lab-1)</td></tr>
+    <tr><td class="cmd">enable</td><td>User EXEC → Privileged EXEC</td></tr>
+    <tr><td class="cmd">configure terminal</td><td>Privileged EXEC → Global Config</td></tr>
+    <tr><td class="cmd">hostname &lt;name&gt;</td><td>Change the Router/Switch's name</td></tr>
+    <tr><td class="cmd">interface &lt;type&gt; &lt;number&gt;</td><td>Go into a specific interface (Interface Mode)</td></tr>
+    <tr><td class="cmd">ip address &lt;ip&gt; &lt;mask&gt;</td><td>Assign an IP address and subnet mask to an interface</td></tr>
+    <tr><td class="cmd">no shutdown</td><td>Turn an interface administratively up (active)</td></tr>
+    <tr><td class="cmd">show ip route</td><td>See the routing table</td></tr>
+    <tr><td class="cmd">show running-config</td><td>See the currently active configuration (in RAM)</td></tr>
+    <tr><td class="cmd">show startup-config</td><td>See the configuration saved in NVRAM</td></tr>
+    <tr><td class="cmd">copy running-config startup-config</td><td>Permanently save running-config to NVRAM</td></tr>
+    <tr><td class="cmd">exit</td><td>Go back one mode up</td></tr>
+    <tr><td class="cmd">ip route [dest] [mask] [next-hop]</td><td>Configure a static route (Lab-5)</td></tr>
+    <tr><td class="cmd">ip route 0.0.0.0 0.0.0.0 [next-hop]</td><td>Configure a default route (Lab-5)</td></tr>
+    <tr><td class="cmd">router rip / network &lt;addr&gt; / rip version 2</td><td>Turn on RIP dynamic routing and enable classless support (Lab-5)</td></tr>
+    <tr><td class="cmd">ip dhcp pool &lt;name&gt; / network / default-router / dns-server</td><td>Configure a DHCP server pool (Lab-6 Part-1)</td></tr>
+    <tr><td class="cmd">ip dhcp excluded-address [start] [end]</td><td>Exclude static IPs from DHCP assignment (Lab-6 Part-1)</td></tr>
+    <tr><td class="cmd">http / tcp.port==443 / ip.addr==...</td><td>Wireshark display filter examples (Lab-6 Part-2)</td></tr>
+  </table>
+
+  <div class="box box-tip">
+    <div class="box-title">🎯 Last-Minute Exam Checklist (Lab 1–6 Part-2)</div>
+    <ul style="margin:.3rem 0 0;">
+      <li>Do you remember Class A/B/C's ranges, default masks, and the \(2^n\) / \(2^n-2\) formulas?</li>
+      <li>Have you practiced finding the Network/Broadcast address using the block-size method?</li>
+      <li>Are you sure you won't mix up the 4 IOS modes and their prompts (<span class="mono">&gt;</span>, <span class="mono">#</span>, <span class="mono">(config)#</span>, <span class="mono">(config-if)#</span>)?</li>
+      <li>Do you remember Running-config vs Startup-config, and why <span class="mono">copy run start</span> is needed — this is asked the most!</li>
+      <li>Do you remember when to use Straight-through vs Crossover cable?</li>
+      <li>Can you tell apart Static route vs Default route, and what <span class="mono">S</span> / <span class="mono">S*</span> / <span class="mono">R</span> mean in the routing table?</li>
+      <li>Do you remember DHCP's DORA process (Discover-Offer-Request-Ack), and which one is broadcast vs unicast?</li>
+      <li>Do you remember Wireshark's 3 panels, and the point about a password showing up in plain text in an HTTP capture (a very common question)?</li>
+      <li>Don't forget the trap point — HTTPS does NOT mean a site is trustworthy.</li>
+    </ul>
+  </div>
+
+  <div class="footer-note">
+    This guide was made from your uploaded <em>Computer Networks Laboratory Manual V3.0 (Fall-2021)</em> and class slides (CSE 324/3712), covering Lab 1 to Lab 6 (Part-2). All subnetting calculations were checked manually, step by step; only content from your uploaded material was used — no outside source was used.
+  </div>
+
+</div>
+</main>
+</div>
+
+<script>
+// ---- progress bar ----
+const progressBar = document.getElementById('progress-bar');
+function updateProgress(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+}
+window.addEventListener('scroll', updateProgress);
+updateProgress();
+
+// ---- mobile sidebar toggle ----
+const sidebar = document.getElementById('sidebar');
+const toggleBtn = document.getElementById('sidebarToggle');
+toggleBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+document.querySelectorAll('.sidebar a').forEach(a => {
+  a.addEventListener('click', () => sidebar.classList.remove('open'));
+});
+
+// ---- scrollspy ----
+const allLinks = Array.from(document.querySelectorAll('.toc-lab, .toc-sub a'));
+const sectionIds = allLinks.map(a => a.getAttribute('href').slice(1));
+const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+function onScrollSpy(){
+  let currentId = sections[0] ? sections[0].id : null;
+  const scrollPos = window.scrollY + 120;
+  for (const sec of sections){
+    if (sec.offsetTop <= scrollPos) currentId = sec.id;
+  }
+  allLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+  });
+}
+window.addEventListener('scroll', onScrollSpy);
+onScrollSpy();
+</script>
+
+</body>
+</html>
